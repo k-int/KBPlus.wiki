@@ -15,11 +15,11 @@ Export options are given in the top right hand corner, 2 links: "CSV Export" and
 
 Here is an example header and first data lines from a KB+ export 
 
-[1]FileType,SpecVersion,JC_ID,TermStartDate,TermEndDate,SubURI
-[2]Subscription Taken,2.0,551,start,end,"uri://kbplus/sub/236"
-[3]included_st,publication_title,print_identifier,online_identifier,date_first_issue_subscribed,num_first_vol_subscribed,num_first_issue_subscribed,date_last_issue_subscribed,num_last_vol_subscribed,num_last_issue_subscribed,embargo_info,core_title
-[4]Y,"Asian Journal of Andrology","null","1745-7262",2008-01-01 00:00:00.0,,,,,,,false
-[5]Y,"Bone Marrow Transplantation","null","1476-5365",2008-01-01 00:00:00.0,,,,,,,false
-[6]Y,"British Dental Journal","null","1476-5373",2008-01-01 00:00:00.0,,,,,,,false
+>    [1]FileType,SpecVersion,JC_ID,TermStartDate,TermEndDate,SubURI
+>    [2]Subscription Taken,2.0,551,start,end,"uri://kbplus/sub/236"
+>[3]included_st,publication_title,print_identifier,online_identifier,date_first_issue_subscribed,num_first_vol_subscribed,num_first_issue_subscribed,date_last_issue_subscribed,num_last_vol_subscribed,num_last_issue_subscribed,embargo_info,core_title
+>    [4]Y,"Asian Journal of Andrology","null","1745-7262",2008-01-01 00:00:00.0,,,,,,,false
+>    [5]Y,"Bone Marrow Transplantation","null","1476-5365",2008-01-01 00:00:00.0,,,,,,,false
+>    [6]Y,"British Dental Journal","null","1476-5373",2008-01-01 00:00:00.0,,,,,,,false
 
 The header in this export follows the same convention as a basic KBART file. The fields are in no particular order, and are extensible across the horizontal axis. The header line specifies "FileType" and "SpecVersion" to allow us to track modifications to the specifications. Line 2 contains the actual values. This file is v2.0 of the Subscriptions Taken export. We also specify the JC_ID (Jisc collections id) of the subscriber, deal start and end dates and the URI of the subscription for matching. Line 3 is the start of data proper and identical (currently) to the CUFTS export.
