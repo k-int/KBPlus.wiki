@@ -9,7 +9,7 @@ In phase one of the project, KB+ used a variable number of header rows at the to
 The -current- solution
 
 KB+ allows users to export their data from the subscriptionDetails page :
-![Screenshot of subs page showing export options](http://www.flickr.com/photos/ianibbo/7772629348/in/photostream)
+![Screenshot of subs page showing export options](http://farm8.staticflickr.com/7280/7772629348_89262641bf.jpg)
 
 Export options are given in the top right hand corner, 2 links: "CSV Export" and "(no header)". The no header variant provides a simple KBART compliant export (With some additional non-standard columns, but a core set of KBART data). This file conforms to the standard, but is insufficient for round-tripping in to KB+. The primary option (CSV Export) provides the same data with an additional 2 lines at the start of the file defining a header. Data-proper starts on line 3. 
 
@@ -23,4 +23,3 @@ Here is an example header and first data lines from a KB+ export
 [6]Y,"British Dental Journal","null","1476-5373",2008-01-01 00:00:00.0,,,,,,,false
 
 The header in this export follows the same convention as a basic KBART file. The fields are in no particular order, and are extensible across the horizontal axis. The header line specifies "FileType" and "SpecVersion" to allow us to track modifications to the specifications. Line 2 contains the actual values. This file is v2.0 of the Subscriptions Taken export. We also specify the JC_ID (Jisc collections id) of the subscriber, deal start and end dates and the URI of the subscription for matching. Line 3 is the start of data proper and identical (currently) to the CUFTS export.
-
