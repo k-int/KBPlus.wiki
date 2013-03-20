@@ -8,7 +8,7 @@ The default setup has uses a local mysql database called KBPlus, and requires a 
 
 You may want to grab a dump of the current live db for quick start..
 
-If you're setting up a dev env, add the following file to ~/.grails.demo-config.groovy
+If you're setting up a dev env, add the following file to ~/.grails/demo-config.groovy
 
     localauth=true
     dataSource.user="k-int"
