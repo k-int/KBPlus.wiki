@@ -7,3 +7,24 @@ The default setup has uses a local mysql database called KBPlus, and requires a 
     grant all on KBPlus.* to 'k-int'@'%' identified by 'k-int';
 
 You may want to grab a dump of the current live db for quick start..
+
+If you're setting up a dev env, add the following file to ~/.grails.demo-config.groovy
+
+    localauth=true
+    dataSource.user="k-int"
+    dataSource.password="**datasource_pass**"
+    aggr.es.cluster='**local_es_cluster_name**'
+    publicationService.baseurl='http://knowplus.edina.ac.uk:2012/kbplus/api'
+    docstore='**docstore_url**'
+
+    sysusers = [
+      [ 
+        name:"admin",
+        pass:"**your_local_admin_pass**",
+        display:"Admin",
+        email:"admin@localhost",
+        roles:["INST_ADM", "ROLE_ADMIN"]
+      ]
+   ]
+
+
