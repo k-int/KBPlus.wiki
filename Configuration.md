@@ -25,6 +25,6 @@ If you're setting up a dev env, add the following file to ~/.grails.demo-config.
         email:"admin@localhost",
         roles:["INST_ADM", "ROLE_ADMIN"]
       ]
-   ]
+    ]
 
 
