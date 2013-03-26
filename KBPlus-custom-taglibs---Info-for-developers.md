@@ -11,6 +11,14 @@ or (Deprecated)
                    field="propertyFromClassToSet" 
                    id="aHtmlId">${instance.propertyFromClassToSet}</g:inPlaceEdit>
 
+# To edit refdata (rdv tables) properties with attached icons, the following special case taglib is available:
+
+    <g:xEditableRefData owner="${object}" field="propname" config='refdata_search_config_in_ajax_controller'/>
+
+Example:
+
+    <g:xEditableRefData owner="${license}" field="isPublic" config='YN'/>
+
 # To edit refdata values (Many to one) (Proposed)
 
     <g:xEditableManyToOne owner="${domain_class_object}" 
