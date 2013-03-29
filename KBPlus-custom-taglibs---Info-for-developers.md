@@ -26,7 +26,9 @@ Example:
 
 Sometimes you need a click to edit to store a reference to a database object, or just a value that you can use later as a part of a traditional form submission. For example, date click to edits on  the batch edit section of subscription details. These tags are for setting form elements with values and database references.
 
-Firstly, for example, in the packageDetails/index.gsp page. At the bottom of the page is a form allowing the user to create anew TIPP by specifying a title and a platform (Package is implied by the page being viewed). This page uses the simpleReferenceTypedown to allow the user to select a title:
+# Hidden form input controls referencing objects in the DB:
+
+Firstly, for example, in the packageDetails/show.gsp page. At the bottom of the page is a form allowing the user to create anew TIPP by specifying a title and a platform (Package is implied by the page being viewed). This page uses the simpleReferenceTypedown to allow the user to select a title and store an OID referencing that title in a hidden input field that is subsequently submitted:
 
     <g:simpleReferenceTypedown class="input-xxlarge" name="title" baseClass="com.k_int.kbplus.TitleInstance"/> 
 
