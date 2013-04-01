@@ -32,4 +32,8 @@ Firstly, for example, in the packageDetails/show.gsp page. At the bottom of the 
 
     <g:simpleReferenceTypedown class="input-xxlarge" name="title" baseClass="com.k_int.kbplus.TitleInstance"/> 
 
+## Hidden controls with refdata values
+
+    <g:simpleHiddenRefdata name="hidden_field_name" refdataCategory="ConfigName"/>
+
 
