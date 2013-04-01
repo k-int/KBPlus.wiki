@@ -20,7 +20,7 @@ Example:
     <g:xEditableManyToOne owner="${domain_class_object}" 
                           field="field_name" 
                           refdataConfig="<<See AJAX controller>>"
-                          renderTemplate=""/>
+    />
 
 # For local hidden values
 
