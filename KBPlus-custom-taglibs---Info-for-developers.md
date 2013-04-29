@@ -6,6 +6,9 @@ In order to allow devs to quickly and easily edit objects within the KBPlus syst
     <g:xEditable owner="${domain_class_object}" field="field_name"/>
 
 Optionally, type="date" as an attribute for date pickers
+Additional optional properties
+* dataController - Allows the dev to select a different controller to resolve the query
+* dataAction - Allows the dev to select a different controller action to resolve the query
 
 ## To edit refdata (rdv tables) properties with attached icons, the following special case taglib is available:
 
@@ -35,5 +38,4 @@ Firstly, for example, in the packageDetails/show.gsp page. At the bottom of the 
 ## Hidden controls with refdata values
 
     <g:simpleHiddenRefdata name="hidden_field_name" refdataCategory="ConfigName"/>
-
 
