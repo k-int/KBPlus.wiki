@@ -1,5 +1,4 @@
 
-
 ### JUSP Statistics Integration (Introduced 3.1)
 
 Integrating with JUSP statistics is complex as many datasets need to be harmonised. Specifically:
@@ -12,14 +11,15 @@ To achieve this
 
 1) Create a new MySQL database called JUSP. Grant access to a k-int user
 
-   mysql> create database JUSP default charset UTF8 default collate UTF8_bin;
-   mysql> grant all on JUSP.* to 'k-int'@'localhost' identified by 'k-int';
-   mysql> grant all on JUSP.* to 'k-int'@'localhost.localdomain' identified by 'k-int';
-   mysql> grant all on JUSP.* to 'k-int'@'%' identified by 'k-int';
+    mysql> create database JUSP default charset UTF8 default collate UTF8_bin;
+    mysql> grant all on JUSP.* to 'k-int'@'localhost' identified by 'k-int';
+    mysql> grant all on JUSP.* to 'k-int'@'localhost.localdomain' identified by 'k-int';
+    mysql> grant all on JUSP.* to 'k-int'@'%' identified by 'k-int';
 
 2) Load the JUSP MySQL dump into that database
 
 3) Run the script https://github.com/k-int/KBPlus/blob/newdev/import/jusp/JuspToBibJson.groovy using a command like
-   login$ groovy ./JuspToBibJson.groovy "http://locahost:8080/kbplus"
+
+    login$ groovy ./JuspToBibJson.groovy "http://locahost:8080/kbplus"
 
 Where the first parameter is the base URL of the local KB+ installation. The script creates a BIB-JSON representation of JUSP titles and then uploads those records to a web service endpoint. This endpoint only responds to requests from localhost, so the script must be run on the same host.
