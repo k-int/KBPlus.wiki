@@ -1,4 +1,3 @@
-
 ### JUSP Statistics Integration (Introduced 3.1)
 
 Integrating with JUSP statistics is complex as many datasets need to be harmonised. Specifically:
@@ -7,7 +6,11 @@ Integrating with JUSP statistics is complex as many datasets need to be harmonis
 * JUSP institutional logins need to be added to KB+ institutional organisations. This is done via the KB+ admin menu. Having searched for an institution, add identifer using the form jusplogin:login. For example, Sheffield Hallam University - jusplogin:shu, Cranfield - jusplogin:cra, University Of Westminster - jusplogin:uow
 * JUSP supplier IDs need to be added against Supplier organisations. This is done using the same mechanism as institutional logins, but using the juspsid namespace. For example: juspsid:2 for Oxford University Press, juspsid:1 for Elsevier, juspsid:18 for Wiley.
 
-To achieve this
+A new setting needs to be added to the app config file (Usually ~/.grails/demo-config.groovy
+    
+    JuspApiUrl='https://www.jusp.mimas.ac.uk/'
+
+To load titles data
 
 1) Create a new MySQL database called JUSP. Grant access to a k-int user
 
