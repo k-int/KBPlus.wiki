@@ -23,6 +23,6 @@ To load titles data
 
 3) Run the script https://github.com/k-int/KBPlus/blob/newdev/import/jusp/JuspToBibJson.groovy using a command like
 
-    login$ groovy ./JuspToBibJson.groovy "http://localhost:8080/kbplus"
+    login$ groovy ./JuspToBibJson.groovy "http://localhost:8080/kbplus/"
 
 Where the first parameter is the base URL of the local KB+ installation. The script creates a BIB-JSON representation of JUSP titles and then uploads those records to a web service endpoint. This endpoint only responds to requests from localhost, so the script must be run on the same host.
