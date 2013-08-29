@@ -15,8 +15,12 @@ When the user selects an export from the menu, this triggers the KBPlus Applicat
 * **xml** The XML itself
 * **path** The name of the transformation
 
-The name of the transformation must match an XSLT stylesheet that is available to the script
-The script is an extremely simple CGI script that passes on the work of the transformation to the libxslt C libraries. 
+The name of the transformation must match an XSLT stylesheet that is available to the script on its local filesystem.
+
+The script is an extremely simple CGI script that passes on the work of the transformation to the libxslt C libraries.
+
 The script returns the transformed text to the client, which in this case is the KBPlus app, which then delivers it back to the user. 
+
 The script can reside on any web server that will run CGI Perl and has the XML::LibXSLT CPAN module correctly installed. However, as the XML can be several megabytes, I'd recommend that the web server is on the same subnet as the the KBPlus App. This will prevent lag in the HTTP transfer.
+
 One advantage of this simple approach is that the transformation script does not need to concern itself with user permissions. The decision to give the user the XML needed for the transformation is in the hands of the KBPlus Application. 
