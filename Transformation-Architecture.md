@@ -59,6 +59,8 @@ so an example value for the path parameter passed to the script in the post migh
 
 `/home/kbwww/www/stylesheets/serialssolutions.xslt`
 
+Source code is [here](https://github.com/k-int/KBPlus/tree/newdev/transformer)
+
 ## How to add new transformations
 
 * Create an XSLT stylesheet
