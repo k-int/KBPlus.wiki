@@ -12,8 +12,7 @@ Broadly, the requirements were:
 ## Architecture
 
 When the user selects an export from the menu, this triggers the KBPlus Application to create an XML version of the data that are on the user's current page. The user does not see this XML. Instead, the XML is sent via and HTTP POST to an external script. This script takes two parameters:
-* xml The XML itself
-* path The name of the transformation
+* **xml** The XML itself
+* **path** The name of the transformation
 The name of the transformation must match an XSLT stylesheet that is available to the script
 The script is an extremely simple CGI script that passes on the work of the transformation to the libxslt C libraries. 
-
