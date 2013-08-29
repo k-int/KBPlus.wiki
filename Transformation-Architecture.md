@@ -23,7 +23,8 @@ When the user selects an export from the menu, this triggers the KBPlus Applicat
 
 ### External to the KB Plus Application
 
-This script takes two parameters:
+An external script receives the POST from the KBPlus Application. This script takes two parameters:
+
 * **xml** The XML itself
 * **path** The name of the transformation
 
