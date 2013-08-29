@@ -37,3 +37,24 @@ The script returns the transformed text to the client, which in this case is the
 The script can reside on any web server that will run CGI Perl and has the XML::LibXSLT CPAN module correctly installed. However, as the XML can be several megabytes, I'd recommend that the web server is on the same subnet as the the KBPlus App. This will prevent lag in the HTTP transfer.
 
 One advantage of this simple approach is that the transformation script does not need to concern itself with user permissions. The decision to give the user the XML needed for the transformation is in the hands of the KBPlus Application. 
+
+## Implementation
+
+Here are some details of our specific implementation. This is not by any means the only way of doing this.
+
+On the KBPlus Servers we already have an Apache webserver running that is entirely independent of the the Tomcat server that runs the KBPlus Application. This runs under the **kbwww** user. The transformation CGI script is installed here:
+`/home/kbwww/www/cgi-bin/KBPlus_transformer.cgi`
+
+and is therefore accessible, for example, at the following URL
+
+[ http://dev.kbplus.ac.uk/cgi-bin/KBPlus_transformer.cgi]( http://dev.kbplus.ac.uk/cgi-bin/KBPlus_transformer.cgi)
+
+**Note** that users never see this URL.
+
+Stylesheets are stored here:
+
+`/home/kbwww/www/stylesheets`
+
+so an example value for the path parameter passed to the script in the post might be:
+
+`/home/kbwww/www/stylesheets/serialssolutions.xslt`
