@@ -1,5 +1,5 @@
 ## What is a Transformation?
-In this context, a **transformation** refers to the process of taking output from the KBPlus application as XML and transforming it into various other machine readable formats. The XML would typically be a list of journal titles. In most cases, the > other formats to which we are transforming are likely to be proprietary formats that are readable by various types of resolver.
+In this context, a **transformation** refers to the process of taking output from the KBPlus application as XML and transforming it into various other machine readable formats. The XML would typically be a list of journal titles. In most cases, the other formats to which we are transforming are likely to be proprietary formats that are readable by various types of resolver.
 
 ## Specification
 Broadly, the requirements were:
@@ -58,3 +58,20 @@ Stylesheets are stored here:
 so an example value for the path parameter passed to the script in the post might be:
 
 `/home/kbwww/www/stylesheets/serialssolutions.xslt`
+
+## How to add new transformations
+
+* Create an XSLT stylesheet
+* Copy it to the file system on which the transformer script lives
+* Tell the KBPlus Application that it exists
+
+Step three is done by putting data into the two database tables. This can either be done directly, or by putting some configuration parameters into the file in `~/.grails/demo-config.groovy` and restarting Tomcat.
+
+For example:
+
+`systransforms = [`
+`[transformer_name: 'EDINA XSLT', transforms_name: 'Serials Solutions Resolver',`
+`url:'http://dev.kbplus.ac.uk/cgi-bin/KBPlus_transformer.cgi',`
+`type:'title', format:'xml', return_file_extension:'txt', return_mime:'text/plain',`
+`path_to_stylesheet:'/home/kbwww/www/stylesheets/serialssolutions.xslt']
+]`
