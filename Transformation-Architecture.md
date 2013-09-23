@@ -71,7 +71,9 @@ Source code is [here](https://github.com/k-int/KBPlus/tree/newdev/transformer)
 * Copy it to the file system on which the transformer script lives
 * Tell the KBPlus Application that it exists
 
-We do step two by adding the stylesheet to the git repository under `transformer/stylesheets`, and doing a git pull to refresh the directory on the deployment machine.
+Step one should include adding the stylesheet to the git repository under `transformer/stylesheets`.
+
+We do step two by doing a git pull in /home/kbwww/git/KBPlus to refresh the directory on the deployment machine.
 
 Step three is done by putting data into the two database tables. This can either be done directly, or by putting some configuration parameters into the file in `~/.grails/demo-config.groovy` and restarting Tomcat.
 
