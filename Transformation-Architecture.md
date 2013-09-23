@@ -51,13 +51,17 @@ and is therefore accessible, for example, at the following URL
 
 **Note** that users never see this URL.
 
+Note that in reality `/home/kbwww/www/cgi-bin/KBPlus_transformer.cgi` is just a symlink to `/home/kbwww/git/KBPlus/transformer/cgi-bin/KBPlus_transformer.cgi`, which is inside a local git clone of the project.
+
 Stylesheets are stored here:
 
-`/home/kbwww/www/stylesheets`
+`/home/kbwww/git/KBPlus/transformer/stylesheets`
+
+Note that the above directory `/home/kbwww/git/KBPlus` contains a git clone of the project repository.
 
 so an example value for the path parameter passed to the script in the post might be:
 
-`/home/kbwww/www/stylesheets/serialssolutions.xslt`
+`/home/kbwww/git/KBPlus/transformer/stylesheets/serialssolutions.xslt`
 
 Source code is [here](https://github.com/k-int/KBPlus/tree/newdev/transformer)
 
@@ -67,6 +71,8 @@ Source code is [here](https://github.com/k-int/KBPlus/tree/newdev/transformer)
 * Copy it to the file system on which the transformer script lives
 * Tell the KBPlus Application that it exists
 
+We do step two by adding the stylesheet to the git repository under `transformer/stylesheets`, and doing a git pull to refresh the directory on the deployment machine.
+
 Step three is done by putting data into the two database tables. This can either be done directly, or by putting some configuration parameters into the file in `~/.grails/demo-config.groovy` and restarting Tomcat.
 
 For example:
@@ -75,5 +81,5 @@ For example:
 `[transformer_name: 'EDINA XSLT', transforms_name: 'Serials Solutions Resolver',`
 `url:'http://dev.kbplus.ac.uk/cgi-bin/KBPlus_transformer.cgi',`
 `type:'title', format:'xml', return_file_extension:'txt', return_mime:'text/plain',`
-`path_to_stylesheet:'/home/kbwww/www/stylesheets/serialssolutions.xslt']
+`path_to_stylesheet:'/home/kbwww/git/KBPlus/transformer/stylesheets/serialssolutions.xslt']
 ]`
