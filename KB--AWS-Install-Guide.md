@@ -7,6 +7,29 @@ Create AWS and RDS instances
     sudo apt-get update
     sudo apt-get install oracle-java7-installer
     adduser kbplus
+
     sudo su - kbplus
     tomcat7-instance-create tomcat
-    
+    Edit tomcat/conf/server.xml to uncomment the APR loader (~line 26)
+    <!--APR library loader. Documentation at /docs/apr.html -->
+    <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
+    mkdir ~/.grails
+    Edit ~/.grails/demo-config.groovy Example file follows
+
+
+    aggr.es.cluster='elasticsearch'
+    publicationService.baseurl='http://knowplus.edina.ac.uk:2012/kbplus/api'
+    SystemBaseURL="http://localhost:8080/demo"
+    docstore='http://deprecated/deprecated'
+    kbplusSystemId='AWSTestIntsance'
+    ZenDeskBaseURL='https://projectname.zendesk.com'
+    ZenDeskLoginEmail='Zen.Desk@Host.Name'
+    ZenDeskLoginPass='Zen.Desk.Password'
+    KBPlusMaster=true
+    juspThreadPoolSize=10
+    sysusers=[
+      [ name:'admin', pass:'change_admin_pass', display:'Admin', roles:['ROLE_ADMIN', 'ROLE_USER' ] ]
+    ]
+    JuspApiUrl='https://www.jusp.mimas.ac.uk/'
+
+
