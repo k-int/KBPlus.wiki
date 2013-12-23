@@ -49,7 +49,8 @@ Set up virtual host file for the new domain. In this case, we're setting up http
 
 Create the dirextory for your index.html, in this case, /var/www/kbplus and set up an index.html so you can test the https config.
 
-Copy your real cert files as sent by a CA to /etc/ssl/certs/
+Copy your real cert files as sent by a CA to /etc/ssl/certs/ This is normally <site>.pem, <site.key> and ca.pem
+
 
 
 #Tomcat app config
