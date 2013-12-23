@@ -72,6 +72,24 @@ You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId - For
 
 Your shib service will need a self signed cert (Or other cert, determined by local policy). Most shib instructions say this is generated at install time, but for the ubuntu package at least, you need to run shib-keygen.
 
+## Shib Apache Config
+
+Add the following stanza to your http virtual host config file (/etc/apache2/sites-available/kbplus.k-int.com.conf in this example)
+
+
+    <Directory /var/www/kbplus/shibboleth>
+      AllowOverride None
+      AuthType shibboleth
+      ShibRequestSetting requireSession 1
+      require valid-user
+    </Directory>
+
+Create the directory (/var/www/kbplus/shibboleth in this case) and add an index.html in that directory. Then restart shibd and apache
+
+    service shibd restart
+    apachectl restart
+
+
 #Tomcat app config
 
     sudo su - kbplus
