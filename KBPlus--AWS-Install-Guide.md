@@ -41,3 +41,8 @@ Create AWS and RDS instances - Take care to make them in the same security group
 
 # Shib Config
 
+You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId - For our test case, this is 'https://kbplus.k-int.com/shibboleth', you should use whatver URI you have registered as an SP. You will also need to configure SSO according to local policy and configuration. in UKFAM, we add
+
+    <SSO discoveryProtocol="SAMLDS" discoveryURL="https://wayf.ukfederation.org.uk/DS">
+        SAML2 SAML1
+    </SSO>
