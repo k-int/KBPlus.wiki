@@ -10,6 +10,46 @@ Create AWS and RDS instances - Take care to make them in the same security group
     sudo apt-get install oracle-java7-installer
     adduser kbplus
 
+# Https Config
+
+    a2enmod proxy_http proxy ssh shib2 
+   
+Set up virtual host file for the new domain. In this case, we're setting up https://kbplus.k-int.com so we're editing /etc/
+
+    <VirtualHost *:443>
+        ServerAdmin webmaster@k-int.com
+        ServerName kbplus.k-int.com
+        DocumentRoot /var/www/kbplus
+        <Directory /var/www/kbplus>
+                AllowOverride None
+                Order allow,deny
+                allow from all
+        </Directory>
+        ErrorLog /var/log/apache2/error.log
+        # Possible values include: debug, info, notice, warn, error, crit,
+        # alert, emerg.
+        LogLevel warn
+        CustomLog /var/log/apache2/ssl_access.log combined
+        SSLEngine on
+        SSLCertificateFile /etc/ssl/certs/k-int.com.crt
+        SSLCertificateKeyFile /etc/ssl/certs/k-int.com.key
+        SSLCACertificateFile /etc/apache2/ca.txt
+        <FilesMatch "\.(cgi|shtml|phtml|php)$">
+                SSLOptions +StdEnvVars
+        </FilesMatch>
+        <Directory /usr/lib/cgi-bin>
+                SSLOptions +StdEnvVars
+        </Directory>
+        BrowserMatch "MSIE [2-6]" \
+                nokeepalive ssl-unclean-shutdown \
+                downgrade-1.0 force-response-1.0
+        # MSIE 7 and newer should be able to use keepalive
+        BrowserMatch "MSIE [17-9]" ssl-unclean-shutdown
+    </VirtualHost>
+
+
+
+
 #Tomcat app config
 
     sudo su - kbplus
@@ -46,3 +86,5 @@ You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId - For
     <SSO discoveryProtocol="SAMLDS" discoveryURL="https://wayf.ukfederation.org.uk/DS">
         SAML2 SAML1
     </SSO>
+
+Your shib service will need a self signed cert (Or other cert, determined by local policy). Most shib instructions say this is generated at install time, but for the ubuntu package at least, you need to run shib-keygen.
