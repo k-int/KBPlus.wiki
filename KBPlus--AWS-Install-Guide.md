@@ -70,6 +70,15 @@ You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId - For
         SAML2 SAML1
     </SSO>
 
+We also need to add application metadata (Commented out in default shibboleth2.xml file). Here is the stanza for the uk federation. YMMV.
+
+        <MetadataProvider type="XML" uri="http://metadata.ukfederation.org.uk/ukfederation-metadata.xml"
+         backingFilePath="/etc/shibboleth/ukfederation-metadata.xml" reloadInterval="14400">
+              <MetadataFilter type="RequireValidUntil" maxValidityInterval="2592000"/>
+              <MetadataFilter type="Signature" certificate="ukfederation.pem"/>
+        </MetadataProvider>
+
+
 Your shib service will need a self signed cert (Or other cert, determined by local policy). Most shib instructions say this is generated at install time, but for the ubuntu package at least, you need to run shib-keygen.
 
 ## Shib Apache Config
