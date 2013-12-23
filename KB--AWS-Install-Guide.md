@@ -1,6 +1,6 @@
 WORK IN PROGRESS!!!!
 
-Create AWS and RDS instances
+Create AWS and RDS instances - Take care to make them in the same security group!
 
     apt-get install apache2 libapache2-mod-shib2 tomcat7-user libshibsp6 libtcnative-1
     sudo add-apt-repository ppa:webupd8team/java 
@@ -17,6 +17,9 @@ Create AWS and RDS instances
     Edit ~/.grails/demo-config.groovy Example file follows
 
 
+    datasource.url='jdbc:mysql://AWSHOSTNAME.rds.amazonaws.com/kbplus?autoReconnect=true&useUnicode=true&characterEncoding=UTF-8'
+    dataSource.username='kbplus'
+    dataSource.password='knowplus'
     aggr.es.cluster='elasticsearch'
     publicationService.baseurl='http://knowplus.edina.ac.uk:2012/kbplus/api'
     SystemBaseURL="http://localhost:8080/demo"
