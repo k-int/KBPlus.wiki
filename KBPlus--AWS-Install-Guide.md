@@ -61,6 +61,17 @@ Restart apache
 
 After this, if all is sorted, you should be able to visit https://kbplus.k-int.com (Or whatever domain you configured) and see your index.html page.
 
+
+# Shib Config
+
+You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId - For our test case, this is 'https://kbplus.k-int.com/shibboleth', you should use whatver URI you have registered as an SP. You will also need to configure SSO according to local policy and configuration. in UKFAM, we add
+
+    <SSO discoveryProtocol="SAMLDS" discoveryURL="https://wayf.ukfederation.org.uk/DS">
+        SAML2 SAML1
+    </SSO>
+
+Your shib service will need a self signed cert (Or other cert, determined by local policy). Most shib instructions say this is generated at install time, but for the ubuntu package at least, you need to run shib-keygen.
+
 #Tomcat app config
 
     sudo su - kbplus
@@ -89,13 +100,3 @@ After this, if all is sorted, you should be able to visit https://kbplus.k-int.c
       [ name:'admin', pass:'change_admin_pass', display:'Admin', roles:['ROLE_ADMIN', 'ROLE_USER' ] ]
     ]
     JuspApiUrl='https://www.jusp.mimas.ac.uk/'
-
-# Shib Config
-
-You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId - For our test case, this is 'https://kbplus.k-int.com/shibboleth', you should use whatver URI you have registered as an SP. You will also need to configure SSO according to local policy and configuration. in UKFAM, we add
-
-    <SSO discoveryProtocol="SAMLDS" discoveryURL="https://wayf.ukfederation.org.uk/DS">
-        SAML2 SAML1
-    </SSO>
-
-Your shib service will need a self signed cert (Or other cert, determined by local policy). Most shib instructions say this is generated at install time, but for the ubuntu package at least, you need to run shib-keygen.
