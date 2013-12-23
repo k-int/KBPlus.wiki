@@ -2,4 +2,7 @@ WORK IN PROGRESS!!!!
 
 Create AWS and RDS instances
 
-    apt-get install apache2 libapache2-mod-shib2 tomcat7-user
+    apt-get install apache2 libapache2-mod-shib2 tomcat7-user libshibsp6
+    sudo add-apt-repository ppa:webupd8team/java 
+    sudo apt-get update
+    sudo apt-get install oracle-java7-installer
