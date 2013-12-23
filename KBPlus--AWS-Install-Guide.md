@@ -1,6 +1,6 @@
 WORK IN PROGRESS!!!!
 
-Create AWS and RDS instances - Take care to make them in the same security group!
+Create AWS and RDS instances - Take care to make them in the same security group! This guide builds on the default AWS ubuntu 1310 server image.
 
 # Base OS Config
 
