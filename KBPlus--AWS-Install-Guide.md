@@ -14,7 +14,7 @@ Create AWS and RDS instances - Take care to make them in the same security group
 
     a2enmod proxy_http proxy ssh shib2 
    
-Set up virtual host file for the new domain. In this case, we're setting up https://kbplus.k-int.com so we're editing /etc/
+Set up virtual host file for the new domain. In this case, we're setting up https://kbplus.k-int.com so we're editing /etc/apache2/sites-available/kbplus.k-int.com-ssl
 
     <VirtualHost *:443>
         ServerAdmin webmaster@k-int.com
