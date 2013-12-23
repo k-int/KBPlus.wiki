@@ -47,7 +47,9 @@ Set up virtual host file for the new domain. In this case, we're setting up http
         BrowserMatch "MSIE [17-9]" ssl-unclean-shutdown
     </VirtualHost>
 
+Create the dirextory for your index.html, in this case, /var/www/kbplus and set up an index.html so you can test the https config.
 
+Copy your real cert files as sent by a CA to /etc/ssl/certs/
 
 
 #Tomcat app config
