@@ -2,11 +2,15 @@ WORK IN PROGRESS!!!!
 
 Create AWS and RDS instances - Take care to make them in the same security group!
 
+# Base OS Config
+
     apt-get install apache2 libapache2-mod-shib2 tomcat7-user libshibsp6 libtcnative-1
     sudo add-apt-repository ppa:webupd8team/java 
     sudo apt-get update
     sudo apt-get install oracle-java7-installer
     adduser kbplus
+
+#Tomcat app config
 
     sudo su - kbplus
     tomcat7-instance-create tomcat
@@ -35,4 +39,5 @@ Create AWS and RDS instances - Take care to make them in the same security group
     ]
     JuspApiUrl='https://www.jusp.mimas.ac.uk/'
 
+# Shib Config
 
