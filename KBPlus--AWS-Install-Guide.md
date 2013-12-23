@@ -57,8 +57,9 @@ Enable the new site, in the config above
 
 Restart apache
 
+    apachectl restart
 
-
+After this, if all is sorted, you should be able to visit https://kbplus.k-int.com (Or whatever domain you configured) and see your index.html page.
 
 #Tomcat app config
 
