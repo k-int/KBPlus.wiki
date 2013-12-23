@@ -12,9 +12,9 @@ Create AWS and RDS instances - Take care to make them in the same security group
 
 # Https Config
 
-    a2enmod proxy_http proxy ssh shib2 
+    a2enmod proxy_http proxy ssl shib2 
    
-Set up virtual host file for the new domain. In this case, we're setting up https://kbplus.k-int.com so we're editing /etc/apache2/sites-available/kbplus.k-int.com-ssl
+Set up virtual host file for the new domain. In this case, we're setting up https://kbplus.k-int.com so we're editing /etc/apache2/sites-available/kbplus.k-int.com-ssl.conf
 
     <VirtualHost *:443>
         ServerAdmin webmaster@k-int.com
@@ -50,6 +50,13 @@ Set up virtual host file for the new domain. In this case, we're setting up http
 Create the dirextory for your index.html, in this case, /var/www/kbplus and set up an index.html so you can test the https config.
 
 Copy your real cert files as sent by a CA to /etc/ssl/certs/ This is normally <site>.pem, <site.key> and ca.pem
+
+Enable the new site, in the config above
+
+    a2ensite kbplus.k-int.com-ssl
+
+Restart apache
+
 
 
 
