@@ -78,6 +78,7 @@ We also need to add application metadata (Commented out in default shibboleth2.x
               <MetadataFilter type="Signature" certificate="ukfederation.pem"/>
         </MetadataProvider>
 
+For this to work, you will need the uk federation metadata file in /etc/shibboleth/ukfederation.pem
 
 Your shib service will need a self signed cert (Or other cert, determined by local policy). Most shib instructions say this is generated at install time, but for the ubuntu package at least, you need to run shib-keygen.
 
