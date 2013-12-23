@@ -33,7 +33,7 @@ Set up virtual host file for the new domain. In this case, we're setting up http
         SSLEngine on
         SSLCertificateFile /etc/ssl/certs/k-int.com.crt
         SSLCertificateKeyFile /etc/ssl/certs/k-int.com.key
-        SSLCACertificateFile /etc/apache2/ca.txt
+        SSLCACertificateFile /etc/ssl/ca.crt
         <FilesMatch "\.(cgi|shtml|phtml|php)$">
                 SSLOptions +StdEnvVars
         </FilesMatch>
