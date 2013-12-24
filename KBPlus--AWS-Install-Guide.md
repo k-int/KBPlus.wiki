@@ -4,6 +4,8 @@ Create AWS and RDS instances - Take care to make them in the same security group
 
 # Base OS Config
 
+The following packages are recommended. Ideally apt packaged forms should be used over manual installs to provide easier updating when critical security fixes and other updates are needed. It is necessary to upgrade components in KB+ from time to time, and hard coded dependencies are brittle and will cause build breaks. Avoid broken builds by setting up infrastructure using modern server management idioms rather than legacy practices.
+
     apt-get install apache2 libapache2-mod-shib2 tomcat7-user libshibsp6 libtcnative-1
     sudo add-apt-repository ppa:webupd8team/java 
     sudo apt-get update
