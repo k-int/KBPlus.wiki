@@ -14,7 +14,7 @@ The following packages are recommended. Ideally apt packaged forms should be use
 
 ## SSL
 
-Copy the certificates supplied by your CA to 
+Copy the certificates supplied by your [CA](http://en.wikipedia.org/wiki/Certificate_authority) to 
 
     /etc/ssl/certs/
 
@@ -65,7 +65,7 @@ Set up virtual host file for the new domain. In this case, we're setting up http
 
 Create the dirextory for your index.html, in this case, /var/www/kbplus and set up an index.html so you can test the https config.
 
-Copy your real cert files as sent by a CA to /etc/ssl/certs/ This is normally <site>.pem, <site.key> and ca.pem
+Copy your real cert files as sent by a [CA](http://en.wikipedia.org/wiki/Certificate_authority) to /etc/ssl/certs/ This is normally <site>.pem, <site.key> and ca.pem
 
 Enable the new site, in the config above
 
