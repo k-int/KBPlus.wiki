@@ -155,4 +155,5 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
 * [Official SP installation notes on shibboleth wiki](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPLinuxRPMInstall)
 * [UK Federation SP Setup Docs](http://www.ukfederation.org.uk/content/Documents/Setup2SP)
 * [Notes on registering a Service Provider in the UK federation](http://www.ukfederation.org.uk/content/Documents/Register2SP)
+* [Shib notes from usc](https://shibboleth.usc.edu/docs/sp/install/)
 
