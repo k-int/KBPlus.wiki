@@ -118,6 +118,8 @@ Create the directory (/var/www/kbplus/shibboleth in this case) and add an index.
 
 #Tomcat app config
 
+Our install sets up the kbplus tomcat as a user level process. Create a tomcat install using the tomcat7-instance-create script. This script cleanly separates tomcat libraries from configuration for easy maintenance and upgrade (Hosting).
+
     sudo su - kbplus
     tomcat7-instance-create tomcat
     Edit tomcat/conf/server.xml to uncomment the APR loader (~line 26)
