@@ -127,6 +127,7 @@ Create the directory (/var/www/kbplus/shibboleth in this case) and add an index.
     Edit ~/.grails/demo-config.groovy Example file follows
 
 
+### ~/.grails/demo-config.groovy
     datasource.url='jdbc:mysql://AWSHOSTNAME.rds.amazonaws.com/kbplus?autoReconnect=true&useUnicode=true&characterEncoding=UTF-8'
     dataSource.username='kbplus'
     dataSource.password='knowplus'
