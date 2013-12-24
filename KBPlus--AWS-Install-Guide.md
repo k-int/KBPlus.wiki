@@ -157,3 +157,8 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
 * [Notes on registering a Service Provider in the UK federation](http://www.ukfederation.org.uk/content/Documents/Register2SP)
 * [Shib notes from usc](https://shibboleth.usc.edu/docs/sp/install/)
 
+
+
+And
+
+* [Another SP install guide - clean and readable](https://wiki.surfnet.nl/display/surfconextdev/My+First+SP+-+Shibboleth)
