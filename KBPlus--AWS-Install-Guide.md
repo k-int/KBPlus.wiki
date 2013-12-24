@@ -10,6 +10,20 @@ Create AWS and RDS instances - Take care to make them in the same security group
     sudo apt-get install oracle-java7-installer
     adduser kbplus
 
+## SSL
+
+Copy the certificates supplied by your CA to 
+
+    /etc/ssl/certs/
+
+In our examples, these will be 
+
+    /etc/ssl/certs/k-int.com.crt
+    /etc/ssl/certs/k-int.com.key
+    /etc/ssl/ca.crt
+
+These files will be referenced in the next steps using the SSLCertificateKeyFile and SSLCACertificateFile directives in the apache virtual hosts config
+
 # Https Config
 
     a2enmod proxy_http proxy ssl shib2 
