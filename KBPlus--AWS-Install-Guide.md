@@ -78,7 +78,7 @@ Restart apache
 After this, if all is sorted, you should be able to visit https://kbplus.k-int.com (Or whatever domain you configured) and see your index.html page.
 
 
-# Shib Config
+# Shibboleth Config
 
 You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId - For our test case, this is 'https://kbplus.k-int.com/shibboleth', you should use whatver URI you have registered as an SP. You will also need to configure SSO according to local policy and configuration. in UKFAM, we add
 
@@ -147,3 +147,12 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
       [ name:'admin', pass:'change_admin_pass', display:'Admin', roles:['ROLE_ADMIN', 'ROLE_USER' ] ]
     ]
     JuspApiUrl='https://www.jusp.mimas.ac.uk/'
+
+
+
+
+# Notes and Resources
+* [Official SP installation notes on shibboleth wiki](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPLinuxRPMInstall)
+* [UK Federation SP Setup Docs](http://www.ukfederation.org.uk/content/Documents/Setup2SP)
+* [Notes on registering a Service Provider in the UK federation](http://www.ukfederation.org.uk/content/Documents/Register2SP)
+
