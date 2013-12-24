@@ -1,4 +1,9 @@
-## What is a Transformation?
+# **NOTE**
+
+As of 4.0 The following information is not valid. Transformations are now defined in Config.groovy for each object type. There is no user configuration of standard transforms. The transforms are handled in the app using XALAN and standard grails idioms. For bespoke transforms, rather than registering the transforms in the app, users can supply the URL of the XSL to apply to the document. This provides and extensible "Long Tail" of transforms with an efficient transformation engine. 
+
+
+## What is a Transformation? 
 In this context, a **transformation** refers to the process of taking output from the KBPlus application as XML and transforming it into various other machine readable formats. The XML would typically be a list of journal titles. In most cases, the other formats to which we are transforming are likely to be proprietary formats that are readable by various types of resolver.
 
 ## Specification
