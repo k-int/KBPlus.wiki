@@ -42,16 +42,6 @@ Set up virtual host file for the new domain. In this case, we're setting up http
                 allow from all
         </Directory>
 
-        ProxyPass /kbplus ajp://localhost:8009/kbplus
-
-        <Location /kbplus>
-          AuthType shibboleth
-          ShibRequestSetting requireSession 1
-          require valid-user
-        </Location>
-
-        ProxyIOBufferSize 65536
-
         ErrorLog /var/log/apache2/error.log
         # Possible values include: debug, info, notice, warn, error, crit,
         # alert, emerg.
@@ -121,13 +111,23 @@ Your shib service will need a self signed cert (Or other cert, determined by loc
 
 Add the following stanza to your http virtual host config file (/etc/apache2/sites-available/kbplus.k-int.com.conf in this example)
 
+        ProxyPass /kbplus ajp://localhost:8009/kbplus
 
-    <Directory /var/www/kbplus/shibboleth>
-      AllowOverride None
-      AuthType shibboleth
-      ShibRequestSetting requireSession 1
-      require valid-user
-    </Directory>
+        <Location /kbplus>
+          AuthType shibboleth
+          ShibRequestSetting requireSession 1
+          require valid-user
+        </Location>
+
+        ProxyIOBufferSize 65536
+
+        # This is for testing - not needed in production
+        <Directory /var/www/kbplus/shibboleth>
+          AllowOverride None
+          AuthType shibboleth
+          ShibRequestSetting requireSession 1
+          require valid-user
+        </Directory>
 
 Create the directory (/var/www/kbplus/shibboleth in this case) and add an index.html in that directory. Then restart shibd and apache
 
