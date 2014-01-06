@@ -162,3 +162,5 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
 And
 
 * [Another SP install guide - clean and readable](https://wiki.surfnet.nl/display/surfconextdev/My+First+SP+-+Shibboleth)
+* [Configuring apache with mod proxy and shib auth ]
+(https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPJavaInstall)
