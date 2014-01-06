@@ -109,6 +109,7 @@ We also need to add application metadata (Commented out in default shibboleth2.x
 For this to work, you will need the uk federation metadata file in /etc/shibboleth/ukfederation.pem
 
 Finally, make sure that the prefix attribute is set on the application element
+
         <ApplicationDefaults entityID="https://kbplus.k-int.com/shibboleth" 
                              REMOTE_USER="eppn persistent-id targeted-id"
                              attributePrefix="AJP_">
