@@ -166,7 +166,7 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
       [ name:'admin', pass:'change_admin_pass', display:'Admin', roles:['ROLE_ADMIN', 'ROLE_USER' ] ]
     ]
     JuspApiUrl='https://www.jusp.mimas.ac.uk/'
-
+    grails.plugins.springsecurity.shibboleth.active = true
 
 
 
