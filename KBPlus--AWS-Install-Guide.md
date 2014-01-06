@@ -41,6 +41,17 @@ Set up virtual host file for the new domain. In this case, we're setting up http
                 Order allow,deny
                 allow from all
         </Directory>
+
+        ProxyPass /kbplus ajp://localhost:8009/kbplus
+
+        <Location /kbplus>
+          AuthType shibboleth
+          ShibRequestSetting requireSession 1
+          require valid-user
+        </Location>
+
+        ProxyIOBufferSize 65536
+
         ErrorLog /var/log/apache2/error.log
         # Possible values include: debug, info, notice, warn, error, crit,
         # alert, emerg.
@@ -80,7 +91,8 @@ After this, if all is sorted, you should be able to visit https://kbplus.k-int.c
 
 # Shibboleth Config
 
-You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId - For our test case, this is 'https://kbplus.k-int.com/shibboleth', you should use whatver URI you have registered as an SP. You will also need to configure SSO according to local policy and configuration. in UKFAM, we add
+
+You will need to edit /etc/shibboleth/shibboleth2.xml and set the entityId (And also add the APJ prefix onto the application element)- For our test case, this is 'https://kbplus.k-int.com/shibboleth', you should use whatver URI you have registered as an SP. You will also need to configure SSO according to local policy and configuration. in UKFAM, we add
 
     <SSO discoveryProtocol="SAMLDS" discoveryURL="https://wayf.ukfederation.org.uk/DS">
         SAML2 SAML1
@@ -95,6 +107,12 @@ We also need to add application metadata (Commented out in default shibboleth2.x
         </MetadataProvider>
 
 For this to work, you will need the uk federation metadata file in /etc/shibboleth/ukfederation.pem
+
+Finally, make sure that the prefix attribute is set on the application element
+        <ApplicationDefaults entityID="https://kbplus.k-int.com/shibboleth" 
+                             REMOTE_USER="eppn persistent-id targeted-id"
+                             attributePrefix="AJP_">
+
 
 Your shib service will need a self signed cert (Or other cert, determined by local policy). Most shib instructions say this is generated at install time, but for the ubuntu package at least, you need to run shib-keygen.
 
