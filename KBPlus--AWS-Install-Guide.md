@@ -14,7 +14,13 @@ The following packages are recommended. Ideally apt packaged forms should be use
     sudo apt-get install oracle-java7-installer
     adduser kbplus
 
-## SSL
+## SSL (Needed for Shib)
+
+### Prereqs
+
+You will need a certificate for your domain!
+
+### Shib config
 
 Copy the certificates supplied by your [CA](http://en.wikipedia.org/wiki/Certificate_authority) to 
 
