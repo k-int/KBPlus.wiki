@@ -1,5 +1,7 @@
 WORK IN PROGRESS!!!!
 
+This document details how to install and configure a new clean KBPlus instance on AWS infrastructure.
+
 Create AWS and RDS instances - Take care to make them in the same security group! This guide builds on the default AWS ubuntu 1310 server image. In development of this guide, a medium instance (Ubuntu 1304 server edition) for the web server and a micro RDS instance have been used.
 
 # Base OS Config
@@ -167,6 +169,10 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
     ]
     JuspApiUrl='https://www.jusp.mimas.ac.uk/'
     grails.plugins.springsecurity.shibboleth.active = true
+    grails.plugins.springsecurity.shibboleth.principalUsername.attribute = 'eppn'
+    ldap.active=false
+    ldap.authorities.retrieveGroupRoles=false
+    grails.plugins.springsecurity.shibboleth.roles.attribute='ROLE_USER'
 
 
 
