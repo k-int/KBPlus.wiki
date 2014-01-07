@@ -152,6 +152,9 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
     Edit tomcat/conf/server.xml to uncomment the APR loader (~line 26)
     <!--APR library loader. Documentation at /docs/apr.html -->
     <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
+
+(Also uncomment the AJP Module running on port 8009)
+
     mkdir ~/.grails
     Edit ~/.grails/demo-config.groovy Example file follows
 
