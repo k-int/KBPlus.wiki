@@ -1,6 +1,6 @@
 WORK IN PROGRESS!!!!
 
-This document details how to install and configure a new clean KBPlus instance on AWS infrastructure.
+This document details how to install and configure a new clean KBPlus instance on AWS infrastructure. It's very much a living document and work in progress - Your input is most welcome!
 
 Create AWS and RDS instances - Take care to make them in the same security group! This guide builds on the default AWS ubuntu 1310 server image. In development of this guide, a medium instance (Ubuntu 1304 server edition) for the web server and a micro RDS instance have been used.
 
