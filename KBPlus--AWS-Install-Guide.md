@@ -1,6 +1,6 @@
 WORK IN PROGRESS!!!!
 
-Create AWS and RDS instances - Take care to make them in the same security group! This guide builds on the default AWS ubuntu 1310 server image.
+Create AWS and RDS instances - Take care to make them in the same security group! This guide builds on the default AWS ubuntu 1310 server image. In development of this guide, a medium instance (Ubuntu 1304 server edition) for the web server and a micro RDS instance have been used.
 
 # Base OS Config
 
@@ -28,7 +28,7 @@ These files will be referenced in the next steps using the SSLCertificateKeyFile
 
 # Https Config
 
-    a2enmod proxy_http proxy ssl shib2 
+    a2enmod proxy_http proxy ssl shib2  proxy_ajp
    
 Set up virtual host file for the new domain. In this case, we're setting up https://kbplus.k-int.com so we're editing /etc/apache2/sites-available/kbplus.k-int.com-ssl.conf
 
