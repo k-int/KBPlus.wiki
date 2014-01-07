@@ -159,6 +159,7 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
     <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" tomcatAuthentication="false" />
 
 
+Then edit the grails config for the app in this deployment
 
     mkdir ~/.grails
     Edit ~/.grails/demo-config.groovy Example file follows
