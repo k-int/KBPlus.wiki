@@ -4,6 +4,8 @@ This document details how to install and configure a new clean KBPlus instance o
 
 Create AWS and RDS instances (You'll want an elastic IP too) - Take care to make them in the same security group! This guide builds on the default AWS ubuntu 1310 server image. In development of this guide, a medium instance (Ubuntu 1310 server edition) for the web server and a micro RDS instance have been used.
 
+This procedure was last tested on 08-01-2014 and used to create a working app with shib authentication. The app is hosted at https://kbplus.k-int.com/kbplus. Instance started on demand, please holler if you want access. 
+
 # Base OS Config
 
 The following packages are recommended. Ideally apt packaged forms should be used over manual installs to provide easier updating when critical security fixes and other updates are needed. It is necessary to upgrade components in KB+ from time to time, and hard coded dependencies are brittle and will cause build breaks. Avoid broken builds by setting up infrastructure using modern server management idioms rather than legacy practices.
