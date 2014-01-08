@@ -142,6 +142,11 @@ Create the directory (/var/www/kbplus/shibboleth in this case) and add an index.
     service shibd restart
     apachectl restart
 
+Once this is done, you should be able to visit
+
+    https://your-server/Shibboleth.sso/Metadata
+
+To download the shib config file you will need to supply to the federation when registering a SP for this app.
 
 #Tomcat app config
 
