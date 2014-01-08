@@ -184,7 +184,6 @@ Then edit the grails config for the app in this deployment
     ]
     JuspApiUrl='https://www.jusp.mimas.ac.uk/'
     grails.plugins.springsecurity.shibboleth.active = true
-    grails.plugins.springsecurity.shibboleth.principalUsername.attribute = 'eppn'
     ldap.active=false
     ldap.authorities.retrieveGroupRoles=false
     grails.plugins.springsecurity.shibboleth.roles.attribute='ROLE_USER'
