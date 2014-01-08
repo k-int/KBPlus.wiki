@@ -190,6 +190,7 @@ Then edit the grails config for the app in this deployment
     grails.plugins.springsecurity.shibboleth.principalUsername.attribute='persistent-id'
     grails.plugins.springsecurity.shibboleth.username.attribute='persistent-id'
     kbplus.authmethod='shib'
+    doDocstoreMigration=true
 
 
 
@@ -200,6 +201,15 @@ Then edit the grails config for the app in this deployment
 # Advanced - Multi database, multi head setup with availability zone fail over
 
 *ToDo* - TBH if you've got this far you can probably figure this out, but will add more here soon.
+
+
+# Docstore
+
+You probably want to take note of the 
+
+    doDocstoreMigration=true
+
+Flag in the demo-config.groovy file. This makes sure that any existing documents held in the JCR jackrabbit store are migrated to blobs in the database,
 
 # Notes and Resources
 * [Official SP installation notes on shibboleth wiki](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPLinuxRPMInstall)
