@@ -189,7 +189,13 @@ Then edit the grails config for the app in this deployment
     ldap.authorities.retrieveGroupRoles=false
     grails.plugins.springsecurity.shibboleth.roles.attribute='ROLE_USER'
 
+# ElasticSearch config
 
+*ToDo* download the ES .deb and install with dpkg - Done, but will add more.
+
+# Advanced - Multi database, multi head setup with availability zone fail over
+
+*ToDo* - TBH if you've got this far you can probably figure this out, but will add more here soon.
 
 # Notes and Resources
 * [Official SP installation notes on shibboleth wiki](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPLinuxRPMInstall)
