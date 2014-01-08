@@ -188,8 +188,12 @@ Then edit the grails config for the app in this deployment
     ldap.active=false
     ldap.authorities.retrieveGroupRoles=false
     grails.plugins.springsecurity.shibboleth.roles.attribute='ROLE_USER'
-    shibboleth.principalUsername.attribute=persistent-id
-    shibboleth.username.attribute=persistent-id
+    grails.plugins.springsecurity.shibboleth.principalUsername.attribute='persistent-id'
+    grails.plugins.springsecurity.shibboleth.username.attribute='persistent-id'
+    kbplus.authmethod='shib'
+
+
+
 # ElasticSearch config
 
 *ToDo* download the ES .deb and install with dpkg - Done, but will add more.
