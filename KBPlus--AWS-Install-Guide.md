@@ -204,3 +204,4 @@ And
 * [Another SP install guide - clean and readable](https://wiki.surfnet.nl/display/surfconextdev/My+First+SP+-+Shibboleth)
 * [Configuring apache with mod proxy and shib auth ]
 (https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPJavaInstall)
+* [Relevant email from Shib list] (https://groups.google.com/forum/#!topic/shibboleth-users/K90-JyuvSaI)
