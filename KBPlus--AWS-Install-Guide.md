@@ -212,3 +212,6 @@ And
 * [Configuring apache with mod proxy and shib auth ]
 (https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPJavaInstall)
 * [Relevant email from Shib list] (https://groups.google.com/forum/#!topic/shibboleth-users/K90-JyuvSaI)
+
+
+https://github.com/aaronzirbes/grails-spring-security-shibboleth-native-sp/blob/master/src/java/edu/umn/shibboleth/sp/ShibbolethAuthenticationFilter.java
