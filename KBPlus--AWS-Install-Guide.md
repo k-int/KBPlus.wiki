@@ -24,6 +24,12 @@ You will need a certificate for your domain!
 
 ### Shib config
 
+#### Side note
+
+KB+ can operate in localauth mode. This is particularly useful for testing as it works on development machines and non-shib hosts. Set localauth=true in the demo-config.groovy file and the system will authenticate using a traditional auth form. The accounts listed in the config file will be created (admin/admin) you are advised to change the password if running on a public facing system.
+
+#### SSL Certificates
+
 Copy the certificates supplied by your [CA](http://en.wikipedia.org/wiki/Certificate_authority) to 
 
     /etc/ssl/certs/
