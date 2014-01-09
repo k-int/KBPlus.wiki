@@ -4,7 +4,7 @@ This document details how to install and configure a new clean KBPlus instance o
 
 Create AWS and RDS instances (You'll want an elastic IP too) - Take care to make them in the same security group! This guide builds on the default AWS ubuntu 1310 server image. In development of this guide, a medium instance (Ubuntu 1310 server edition) for the web server and a micro RDS instance have been used.
 
-This procedure was last tested on 08-01-2014 and used to create a working app with shib authentication. The app is hosted at https://kbplus.k-int.com/kbplus. Instance started on demand, please holler if you want access. 
+This procedure was last tested on 08-01-2014 and used to create a working app with shib authentication. The app is hosted at https://kbplus.k-int.com/kbplus. Instance started on demand, please holler if you want access. The doc has been tested with [kbplus 4.0 beta 1](https://github.com/k-int/KBPlus/releases/download/4.0-beta-1/demo-4.0-beta.war)
 
 # Base OS Config
 
@@ -171,7 +171,7 @@ Then edit the grails config for the app in this deployment
     mkdir ~/.grails
     Edit ~/.grails/demo-config.groovy Example file follows
 
-
+Finally, download the [kbplus-4.0-beta war](https://github.com/k-int/KBPlus/releases/download/4.0-beta-1/demo-4.0-beta.war) and copy it to tomcat/webapps
 ### ~/.grails/demo-config.groovy
     datasource.url='jdbc:mysql://AWSHOSTNAME.rds.amazonaws.com/kbplus?autoReconnect=true&useUnicode=true&characterEncoding=UTF-8'
     dataSource.username='kbplus'
