@@ -44,6 +44,8 @@ These files will be referenced in the next steps using the SSLCertificateKeyFile
 
 # ElasticSearch
 
+Hat-Tip to colleagues at http://www.abes.fr/ for spotting this omission, and their patience in working through the issues.
+
 KB+ uses elasticsearch to provide faceted full text search over titles, packages and other objects in the system. Download the latest ES .deb from http://www.elasticsearch.org/download/
 
 Once downloaded, you can install with 
