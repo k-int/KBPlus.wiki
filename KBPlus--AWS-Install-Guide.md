@@ -217,7 +217,11 @@ Finally, download the [kbplus-4.0-beta war](https://github.com/k-int/KBPlus/rele
     kbplus.authmethod='shib'
     doDocstoreMigration=true
 
+### Tomcat/Java Environment Settings
 
+Edit $TOMCAT_HOME/bin/setenv.sh and make sure that JAVA_OPTS is set to at least
+
+    JAVA_OPTS="-Djava.awt.headless=true -Xmx2G -Xms1G -server -server -XX:MaxPermSize=1024m -XX:+UseConcMarkSweepGC -XX:+CMSClassUnloadingEnabled"
 
 # ElasticSearch config
 
