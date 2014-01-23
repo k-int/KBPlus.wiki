@@ -227,6 +227,24 @@ Edit $TOMCAT_HOME/bin/setenv.sh and make sure that JAVA_OPTS is set to at least
 
 *ToDo* download the ES .deb and install with dpkg - Done, but will add more.
 
+## elasticsearch.yml
+
+Elasticsearch seems to work best with the following config in /etc/elasticsearch/elasticsearch.yml. YMMV. After editing, don't forget to "service elasticsearch restart"
+
+    cluster:
+       name:   "elasticsearch"
+
+    node:
+       name: "Xavier ES"
+       master: true
+       data: true   
+
+    http:
+       port: 9200
+       enabled: true
+
+
+
 # Advanced - Multi database, multi head setup with availability zone fail over
 
 *ToDo* - TBH if you've got this far you can probably figure this out, but will add more here soon.
