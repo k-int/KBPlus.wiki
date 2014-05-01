@@ -3,7 +3,9 @@ This page details the process of configuring CI with Hudson for KBPlus. The auto
 ## Prerequisites
 GVM installed and available to hudson
 Grails version required for KBPlus installed through GVM
-fvfb hudson plugin installed. Tool must be installed on system too (available through apt-get install Xvfb) 
+Xvfb hudson plugin installed(and pointing to /usr/bin location, 
+   'Manage Hudson'/'System Configurations'/'Xvfb installation')
+Xvfb installed on system(available through apt-get install Xvfb) 
 
 # Create Hudson List view for KBPlus jobs
 1. Go to Hudson home and click the + on Jobs status list view (~/newView)
@@ -12,8 +14,21 @@ fvfb hudson plugin installed. Tool must be installed on system too (available th
 
 # Create Build Job
 
-1. Now that we have our list view click New Job (~/view/All/newJob), typea name starting with KB and leave the default option "Build a free-style software job"
-2. In the job configuration screen, under Source Code Management select git and enter "https://github.com/k-int/KBPlus.git". 
-3. Click on 'Advanced' button (above 'Repository Browser' not on Git) and check 'Skip internal tag'.
-4. Under 'Build Triggers' select Poll SCM and enter a desired interval from checking repo for changes (0 * * * * will check every hour)
-5. Under 'Build Environment' tick 'Abort the build if it's stuck' with a reasonable timeout, also 'Fail the build'
+* Now that we have our list view click New Job (~/view/All/newJob), typea name starting with KB and leave the default option "Build a free-style software job"
+* In the job configuration screen, under Source Code Management select git and enter "https://github.com/k-int/KBPlus.git". 
+* Click on 'Advanced' button (above 'Repository Browser' not on Git) and check 'Skip internal tag'.
+* Under 'Build Triggers' select Poll SCM and enter a desired interval from checking repo for changes (0 * * * will check every hour)
+* Under 'Build Environment' tick 'Abort the build if it's stuck' with a reasonable timeout, also 'Fail the build'
+* Under 'Build' click 'Add build step' and select 'Execute shell'. I have used the following code:
+
+> cd app
+
+> GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')
+
+> /var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails prod war
+
+  Ideally we would want to switch versions using GVM. Due difficulties using GVM through hudson we are directly pointing to grails installation. 
+
+* Under 'Post-build Actions' select 'Build other jobs', and enter the name of the Unit tests job (eg KB-Unit_Tests)
+
+Save the configuration and move to the creation of Unit_Test job.
