@@ -1,5 +1,10 @@
 This page details the process of configuring CI with Hudson for KBPlus. The automation will include building KBPlus and running unit and functional tests. 
 
+## Prerequisites
+GVM installed and available to hudson
+Grails version required for KBPlus installed through GVM
+fvfb hudson plugin installed. Tool must be installed on system too (available through apt-get install Xvfb) 
+
 # Create Hudson List view for KBPlus jobs
 1. Go to Hudson home and click the + on Jobs status list view (~/newView)
 2. Type name and select List View. 
