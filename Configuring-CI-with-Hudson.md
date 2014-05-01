@@ -33,3 +33,14 @@ This page details the process of configuring CI with Hudson for KBPlus. The auto
 * Under 'Post-build Actions' select 'Build other jobs', and enter the name of the Unit tests job (eg KB-Unit_Tests)
 
 Save the configuration and move to the creation of Unit_Test job.
+
+### Create Unit Test Job
+
+Repeat the process for creating a new Job.
+Set the git repository and branch, and on 'Repository browser' select advanced and tick 'Skip internal tag'
+Under 'Build', add build step 'Execute shell', and add the following:
+> cd app
+
+> GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')
+
+> /var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app
