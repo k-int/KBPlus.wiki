@@ -70,9 +70,33 @@ Under 'Build Environment' select 'Start Xvfb before..', and under 'Advanced..' e
     'Log Xvfb output' ticked.
 
 * Under 'Build', add build step 'Execute shell' with the following:
+add the following [shell commands](https://gist.github.com/latusaki/d02c69169aca76390d59) to this shell. These commands will set the grails config location to the root directory of the app, and create a basic config file with the settings required for the functional tests to work. Some of the properties might need to change based on your system setup.
+* Add another build step with the following: 
 
 ` cd app`
 
  `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
 
- `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app functional:`
+ `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails -D.server.port=19080 run-app &
+
+This will start the application on port 19080. 
+
+* Next add this build step to run the tests
+
+`sleep 60`
+
+`cd app`
+
+`GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
+
+`/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails -Dserver.port=19080 test-app functional:`
+
+Since we use the & symbol when starting the server, we need to leave enough time for the application to start before trying to run the tests. This should be revised with a better approach. 
+
+* Finally add this build step
+
+`cd app`
+
+`touch ".kill-run-app"`
+
+Since the forked mode is disabled for the tests ( according to configuration comment, this is because of compatibility issues with geb) we can't use stop-app command, but the above touch command will do the trick and stop the application server.
