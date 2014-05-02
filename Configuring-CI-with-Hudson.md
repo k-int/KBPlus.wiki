@@ -31,7 +31,7 @@ Create a new job named 'KB-Build' and under 'Cascading Job' select 'KB-Template'
 
 ` cd app`
 
- `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
+ `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
 
  `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails prod war`
 
@@ -49,7 +49,7 @@ Repeat the process for creating a new Job, and add 'KB-Template' again.
 
 ` cd app`
 
- `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
+ `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
 
  `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app unit:`
 
@@ -73,6 +73,6 @@ Under 'Build Environment' select 'Start Xvfb before..', and under 'Advanced..' e
 
 ` cd app`
 
- `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
+ `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
 
  `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app functional:`
