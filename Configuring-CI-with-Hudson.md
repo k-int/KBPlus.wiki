@@ -1,7 +1,7 @@
 This page details the process of configuring CI with Hudson for KBPlus. The automation will include building KBPlus and running unit and functional tests. 
 
 ## Prerequisites
-* GVM installed and available to hudson
+* Hudson installed
 * Grails version required for KBPlus installed through GVM
 * Xvfb hudson plugin installed(and pointing to /usr/bin location, 
    'Manage Hudson'/'System Configurations'/'Xvfb installation')
