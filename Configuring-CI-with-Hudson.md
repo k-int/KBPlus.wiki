@@ -29,11 +29,11 @@ Create a new job named 'KB-Build' and under 'Cascading Job' select 'KB-Template'
 * Under 'Build Triggers' select Poll SCM and enter a desired interval from checking repo for changes (0 * * * will check every hour)
 * Under 'Build' click 'Add build step' and select 'Execute shell'. I have used the following code:
 
-> cd app
+` cd app`
 
-> GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')
+ `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
 
-> /var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails prod war
+ `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails prod war`
 
   Ideally we would want to switch versions using GVM. Due difficulties using GVM through hudson we are directly pointing to grails installation. 
 
@@ -45,9 +45,34 @@ Save the configuration and move to the creation of Unit_Test job.
 
 Repeat the process for creating a new Job, and add 'KB-Template' again.
 
-Under 'Build', add build step 'Execute shell', and add the following:
-> cd app
+* Under 'Build', add build step 'Execute shell', and add the following:
 
-> GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')
+` cd app`
 
-> /var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app unit:
+ `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
+
+ `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app unit:`
+
+* Under 'Post-build Actions' select 'Build other jobs' and type KB-Functional_tests
+
+### Create Functional Test Job
+
+Functional tests require that we have a running instance of KBPlus.
+We also need the Xvfb plugin and tool working, in order to run the selenium tests in headless mode.
+
+* Create a new Job and select cascading job 'KB-Template'.
+Under 'Build Environment' select 'Start Xvfb before..', and under 'Advanced..' enter:
+    'Xvfb installation' - Choose the correct installation (see prerequisites)
+    'Xvfb specific displayname' - 99
+    'Timeout in seconds' - 0
+    'Xvfb screen' - 1024x768x24
+    'Xvfb display name offset' - 1
+    'Log Xvfb output' ticked.
+
+* Under 'Build', add build step 'Execute shell' with the following:
+
+` cd app`
+
+ `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
+
+ `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app functional:`
