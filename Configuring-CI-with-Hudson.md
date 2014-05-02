@@ -13,18 +13,25 @@ This page details the process of configuring CI with Hudson for KBPlus. The auto
 3. Use regular expresion to filter jobs, something like (KB.*).* will filter all the jobs starting with KB
 
 ## Creating Hudson Jobs
-### Create Build Job
+### Create Template Job
+Hudson allows jobs to inherit settings. We are going to create a KB-Template which will include the repository and build timeout settings.
 
 * Now that we have our list view click New Job (~/view/All/newJob), typea name starting with KB and leave the default option "Build a free-style software job"
 * In the job configuration screen, under Source Code Management select git and enter "https://github.com/k-int/KBPlus.git". 
 * Click on 'Advanced' button (above 'Repository Browser' not on Git) and check 'Skip internal tag'.
-* Under 'Build Triggers' select Poll SCM and enter a desired interval from checking repo for changes (0 * * * will check every hour)
 * Under 'Build Environment' tick 'Abort the build if it's stuck' with a reasonable timeout, also 'Fail the build'
+
+These are the settings we are going to add for now. It will also make sense to enable email notifications from 'Post-build Actions' if that is required.
+
+### Create Build Job
+
+Create a new job named 'KB-Build' and under 'Cascading Job' select 'KB-Template'. This will apply the settings described above.
+* Under 'Build Triggers' select Poll SCM and enter a desired interval from checking repo for changes (0 * * * will check every hour)
 * Under 'Build' click 'Add build step' and select 'Execute shell'. I have used the following code:
 
 > cd app
 
-> GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')
+> GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')
 
 > /var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails prod war
 
@@ -36,11 +43,11 @@ Save the configuration and move to the creation of Unit_Test job.
 
 ### Create Unit Test Job
 
-Repeat the process for creating a new Job.
-Set the git repository and branch, and on 'Repository browser' select advanced and tick 'Skip internal tag'
+Repeat the process for creating a new Job, and add 'KB-Template' again.
+
 Under 'Build', add build step 'Execute shell', and add the following:
 > cd app
 
 > GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')
 
-> /var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app
+> /var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app unit:
