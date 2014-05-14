@@ -17,7 +17,7 @@ This page details the process of configuring CI with Hudson for KBPlus. The auto
 Hudson allows jobs to inherit settings. We are going to create a KB-Template which will include the repository and build timeout settings.
 
 * Now that we have our list view click New Job (~/view/All/newJob), typea name starting with KB and leave the default option "Build a free-style software job"
-* In the job configuration screen, under Source Code Management select git and enter "https://github.com/k-int/KBPlus.git". 
+* In the job configuration screen, under Source Code Management select git and enter "https://github.com/k-int/KBPlus.git". The .git ending is a requirement.
 * Click on 'Advanced' button (above 'Repository Browser' not on Git) and check 'Skip internal tag'.
 * Under 'Build Environment' tick 'Abort the build if it's stuck' with a reasonable timeout, also 'Fail the build'
 
