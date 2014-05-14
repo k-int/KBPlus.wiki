@@ -27,4 +27,6 @@ If you're setting up a dev env, add the following file to ~/.grails/demo-config.
       ]
     ]
 
+## Elastic Search
 
+The ES mappings from conf_hints/ES_mappings must be copied to the ES installation location, conf/mappings/kbplus 
