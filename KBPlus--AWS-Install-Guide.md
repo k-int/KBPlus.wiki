@@ -42,17 +42,6 @@ In our examples, these will be
 
 These files will be referenced in the next steps using the SSLCertificateKeyFile and SSLCACertificateFile directives in the apache virtual hosts config
 
-# ElasticSearch
-
-Hat-Tip to colleagues at http://www.abes.fr/ for spotting this omission, and their patience in working through the issues.
-
-KB+ uses elasticsearch to provide faceted full text search over titles, packages and other objects in the system. Download the latest ES .deb from http://www.elasticsearch.org/download/
-
-Once downloaded, you can install with 
-
-     dpkg -install ./elasticsearch-file-you-downloaded.deb
-
-The default install will set up ES to start with the machine and use a default cluster name of "elasticsearch". The cluster name should tally with aggr.es.cluster in the demo-config.groovy file (See Tomcat App Config below). By default, this is set to elasticsearch also, so the defaults should work fine for you.
 
 # Https Config
 
@@ -223,9 +212,19 @@ Edit $TOMCAT_HOME/bin/setenv.sh and make sure that JAVA_OPTS is set to at least
 
     JAVA_OPTS="-Djava.awt.headless=true -Xmx2G -Xms1G -server -server -XX:MaxPermSize=1024m -XX:+UseConcMarkSweepGC -XX:+CMSClassUnloadingEnabled"
 
-# ElasticSearch config
+# ElasticSearch
 
-*ToDo* download the ES .deb and install with dpkg - Done, but will add more.
+Hat-Tip to colleagues at http://www.abes.fr/ for spotting this omission, and their patience in working through the issues.
+
+KB+ uses elasticsearch to provide faceted full text search over titles, packages and other objects in the system. Download the latest ES .deb from http://www.elasticsearch.org/download/
+
+Once downloaded, you can install with 
+
+     dpkg -install ./elasticsearch-file-you-downloaded.deb
+
+The default install will set up ES to start with the machine and use a default cluster name of "elasticsearch". The cluster name should tally with aggr.es.cluster in the demo-config.groovy file (See Tomcat App Config below). By default, this is set to elasticsearch also, so the defaults should work fine for you.
+
+After elastic search has been installed, the es_mappings need to be copied. From KBPlus repo, copy conf_hints/es_mappings contents to elasticsearch conf/mappings/kbplus .
 
 ## elasticsearch.yml
 
