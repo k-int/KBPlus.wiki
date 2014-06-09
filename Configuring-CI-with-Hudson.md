@@ -100,3 +100,8 @@ Since we use the & symbol when starting the server, we need to leave enough time
 `touch ".kill-run-app"`
 
 Since the forked mode is disabled for the tests ( according to configuration comment, this is because of compatibility issues with geb) we can't use stop-app command, but the above touch command will do the trick and stop the application server.
+
+#### Running tests without deployed instance
+
+If the functional tests are initialized without a deployed KB+, the database specified at demo-config.groovy is going to be <b>ERASED</b> and any existing values will be erased. Therefore if running the tests this way, make sure you are using a testing database. Also change the server port if required, as described on the first executable for functional tests job.
+
