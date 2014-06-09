@@ -105,3 +105,5 @@ Since the forked mode is disabled for the tests ( according to configuration com
 
 If the functional tests are initialized without a deployed KB+, the database specified at demo-config.groovy is going to be <b>ERASED</b> and any existing values will be erased. Therefore if running the tests this way, make sure you are using a testing database. Also change the server port if required, as described on the first executable for functional tests job.
 
+### Setup complete
+
