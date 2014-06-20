@@ -69,41 +69,33 @@ Under 'Build Environment' select 'Start Xvfb before..', and under 'Advanced..' e
     'Xvfb display name offset' - 1
     'Log Xvfb output' ticked.
 
-* Under 'Build', add build step 'Execute shell' with the following:
-add the following [shell commands](https://gist.github.com/latusaki/d02c69169aca76390d59) to this shell. These commands will set the grails config location to the root directory of the app, and create a basic config file with the settings required for the functional tests to work. Some of the properties might need to change based on your system setup.
-* Add another build step with the following: 
+We are going to use four shell steps for the functional tests.
 
-` cd app`
+* First, point the Config.groovy, to look for settings at demo-config.groovy inside conf_hints:
 
- `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
+    `sed -i 's|${userHome}/.grails/|../conf_hints/dev/|g' "app/grails-app/conf/Config.groovy"`
 
- `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails -D.server.port=19080 run-app &
+* Next edit the demo-config to include username and password for DB:
 
-This will start the application on port 19080. 
+    `cd conf_hints/dev/`
+    `echo "dataSource.user='user'" >> demo-config.groovy`
+    `echo "dataSource.password='pass'" >> demo-config.groovy`
 
-* Next add this build step to run the tests
+* Next delete and create ES indices:
 
-`sleep 60`
+    `curl -XDELETE 'http://localhost:9200/kbplustest/'`
 
-`cd app`
+    `curl -XPUT 'http://localhost:9200/kbplustest/'`
 
-`GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
+* Depending on your system startup, you may want to check grails version before running the tests:
 
-`/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails -Dserver.port=19080 test-app functional:`
+    `cd app`
+    `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
+    `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails -Dserver.port=19080 test-app functional:`
 
-Since we use the & symbol when starting the server, we need to leave enough time for the application to start before trying to run the tests. This should be revised with a better approach. 
-
-* Finally add this build step
-
-`cd app`
-
-`touch ".kill-run-app"`
-
-Since the forked mode is disabled for the tests ( according to configuration comment, this is because of compatibility issues with geb) we can't use stop-app command, but the above touch command will do the trick and stop the application server.
 
 #### Running tests without deployed instance
 
-If the functional tests are initialized without a deployed KB+, the database specified at demo-config.groovy is going to be <b>ERASED</b> and any existing values will be erased. Therefore if running the tests this way, make sure you are using a testing database. Also change the server port if required, as described on the first executable for functional tests job.
+Since the functional tests are initialized without a deployed KB+, the database specified at demo-config.groovy is going to be <b>ERASED</b> and any existing values will be lost. Therefore, make sure you are using a testing database. 
 
 ### Setup complete
-
