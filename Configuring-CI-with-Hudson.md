@@ -29,13 +29,11 @@ Create a new job named 'KB-Build' and under 'Cascading Job' select 'KB-Template'
 * Under 'Build Triggers' select Poll SCM and enter a desired interval from checking repo for changes (0 * * * will check every hour)
 * Under 'Build' click 'Add build step' and select 'Execute shell'. I have used the following code:
 
-` cd app`
+    ` cd app`
+    `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
+    `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails prod war`
 
- `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
-
- `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails prod war`
-
-  Ideally we would want to switch versions using GVM. Due difficulties using GVM through hudson we are directly pointing to grails installation. 
+  Ideally we would want to switch versions using GVM. Due difficulties using GVM through hudson we are directly pointing      to grails installation. 
 
 * Under 'Post-build Actions' select 'Build other jobs', and enter the name of the Unit tests job (eg KB-Unit_Tests)
 
@@ -47,11 +45,9 @@ Repeat the process for creating a new Job, and add 'KB-Template' again.
 
 * Under 'Build', add build step 'Execute shell', and add the following:
 
-` cd app`
-
- `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
-
- `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app unit:`
+    ` cd app`
+    `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
+    `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app unit:`
 
 * Under 'Post-build Actions' select 'Build other jobs' and type KB-Functional_tests
 
@@ -84,7 +80,6 @@ We are going to use four shell steps for the functional tests.
 * Next delete and create ES indices:
 
     `curl -XDELETE 'http://localhost:9200/kbplustest/'`
-
     `curl -XPUT 'http://localhost:9200/kbplustest/'`
 
 * Depending on your system startup, you may want to check grails version before running the tests:
