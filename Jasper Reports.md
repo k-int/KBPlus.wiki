@@ -40,12 +40,12 @@ Next click on the 'Preview' tab, it should be bottom left of the editor page. De
 ![12](https://raw.githubusercontent.com/k-int/KBPlus/newdev/wiki_images/jasper/12.png)
 
 #####Adding parameters
-Right click on 'Parameters' on the 'Outline' Window (bottom left), and select 'Create Parameter'.
+Go back to the design tab. Right click on 'Parameters' on the 'Outline' Window (bottom left), and select 'Create Parameter'.
 The new parameter will be on the bottom of the list. When selected a properties window appears on the right of the screen. Enter the name, description (This will be visible on the interface, explaining what input is expected), and make sure the 'Is for prompting' is checked.
 
 ![14](https://raw.githubusercontent.com/k-int/KBPlus/newdev/wiki_images/jasper/14.png)
 
-Next right click on the report name in 'Outline' window which is the root of all objects. Select 'Dataset and Query'. Modify the query so that it can make use of user input. The syntax for this is '$P{<parameter name>}'
+Next right click on the report name in 'Outline' window which is the root of all objects. Select 'Dataset and Query'. Modify the query so that it can make use of user input. The syntax for this is '$P{[parameter name]}'
 
 ![15](https://raw.githubusercontent.com/k-int/KBPlus/newdev/wiki_images/jasper/15.png)
 
@@ -86,3 +86,6 @@ Parameters that need a select2 search box, for providing an ID number, need to c
 
 ### Create a select box
 To create a select box, the parameter name must contain the word 'select' at the beginning. Next, a '&' symbol must be placed before each option for the select box. For example 'select&OptionA&OptionB'. In case there are several select boxes are required, text can be inserted before the first '&' to create unique names. For example 'searchboxA&OptionA&OptionB'.
+
+### Conditional query
+It is possible to specify several SQL queries, and select which to execute based on user input. This functionality is used on [previous_expected_pkg](https://github.com/k-int/KBPlus/blob/newdev/app/grails-app/conf/resources/jasper_reports/previous_expected_pkg.jrxml). The process of how to achieve this is described [here](http://community.jaspersoft.com/blog/how-write-conditional-query-ireport-using-parameters), and [here](http://ankurthetechie.blogspot.co.uk/2013/12/how-to-write-conditional-query-in.html)
