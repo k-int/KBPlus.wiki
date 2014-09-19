@@ -73,7 +73,7 @@ From the dropdowns select the report uploaded, and the desired format. When the 
 
 
 ## Report Input
-Every report parameter that should be taken into account when parsing a jrxml, should have the 'Is for Prompting' attribute checked. Parameters without this attribute are ignored.
+Every report parameter that should be processed when parsing a jrxml, should have the 'Is for Prompting' attribute checked. Parameters without this attribute are ignored by KB+.
 
 ###Adding a report description message
 Every report should have a parameter called 'report_description'. This should contain the text that describes the purpose/use of this report. Report description text is visible when a report is selected in the Reports screen, and it is displayed above the table with report parameters.
