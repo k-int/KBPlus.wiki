@@ -10,7 +10,7 @@ See: http://docs.aws.amazon.com/AWSEC2/latest/CommandLineReference/ApiReference-
 
 Connect to new instance and
 
-    apt-get install puppet puppet-module-puppetlabs-apt
+    apt-get install puppet puppet-module-puppetlabs-apt git
 
     puppet apply -v KBPLUS/conf-hints/puppet/baseline.pp
 
