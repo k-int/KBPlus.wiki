@@ -8,6 +8,13 @@ baseline instance is an ubuntu
 See: http://docs.aws.amazon.com/AWSEC2/latest/CommandLineReference/ApiReference-cmd-RunInstances.html
 
 
+Connect to new instance and
+
+    apt-get install puppet puppet-module-puppetlabs-apt
+
+    puppet apply -v KBPLUS/conf-hints/puppet/baseline.pp
+
+
     # create new launch config
     as-create-launch-config kbplus_4_0_0 \
         --image-id 'ami-xxxxxxxx' --instance-type m1.small \
