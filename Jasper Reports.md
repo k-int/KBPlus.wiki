@@ -78,6 +78,9 @@ Every report parameter that should be processed when parsing a jrxml, should hav
 ###Adding a report description message
 Every report should have a parameter called 'report_description'. This should contain the text that describes the purpose/use of this report. Report description text is visible when a report is selected in the Reports screen, and it is displayed above the table with report parameters.
 
+### Adding results counter
+There are two approaches to results counter, one is using SQL counter, and the other is using a jasper report variable. The variable to use is called 'REPORT_COUNT' and it is found under outline menu > Variables. Drag this on the desired position of the report. While this is selected, on the properties tab (bottom right) go to textfield, and make sure 'Evaluation Time' is set to 'Report'. This variable will now display the number of results when the report is loaded.
+
 ### Adding a date selector
 For parameters that require a date input, the parameter name should contain 'date'(e.g 'start_date') and also have a class of 'java.sql.Date'. This allows the JasperReportsController to parse dates correctly. 
 
