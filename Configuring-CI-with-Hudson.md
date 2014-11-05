@@ -91,6 +91,6 @@ We are going to use four shell steps for the functional tests.
 
 #### Running tests without deployed instance
 
-Since the functional tests are initialized without a deployed KB+, the database specified at demo-config.groovy is going to be <b>droped</b> (by default its looking at 'KBPlusTest' and any existing data will be lost. Therefore, make sure you are using a testing database. 
+Since the functional tests are initialized without a deployed KB+, the database specified at demo-config.groovy is going to be <b>dropped</b> (by default its looking at 'KBPlusTest' and any existing data will be lost. Therefore, make sure you are using a testing database. 
 
 ### Setup complete
