@@ -92,3 +92,14 @@ To create a select box, the parameter name must contain the word 'select' at the
 
 ### Conditional query
 It is possible to specify several SQL queries, and select which to execute based on user input. This functionality is used on [previous_expected_pkg](https://github.com/k-int/KBPlus/blob/newdev/app/grails-app/conf/resources/jasper_reports/previous_expected_pkg.jrxml). The process of how to achieve this is described [here](http://community.jaspersoft.com/blog/how-write-conditional-query-ireport-using-parameters), and [here](http://ankurthetechie.blogspot.co.uk/2013/12/how-to-write-conditional-query-in.html)
+Following are the steps to use the conditional SQL Statements.
+
+1. Create a parameter if you want user triggered change of the SQL Query , if not user triggered then it must be based upon the field, so that can be used too.
+
+2. Create a different parameter which will be responsible for triggering the changed query based upon the condition.
+
+3. Now identify the condition which is responsible for changing the query,
+
+4. The parameter which contains the conditional SQL switching should have the property "Used as prompt" turned off and the condition should be placed in the default value.
+
+5. Then after setting this, move onto set the Report Query Expression. Now see the dynamism of the query could be provided to the whole query or a portion of query so accordingly place the expression .The parameter containing the conditional expression should be used as the expression and it should be denoted as $P!{name of the param containing expression}
