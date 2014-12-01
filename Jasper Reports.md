@@ -100,6 +100,6 @@ Following are the steps to use the conditional SQL Statements.
 
 3. Now identify the condition which is responsible for changing the query,
 
-4. The parameter which contains the conditional SQL switching should have the property "Used as prompt" turned off and the condition should be placed in the default value.
+4. The parameter which contains the conditional SQL switching should have the property "Used as prompt" turned off and the condition should be placed in the default value. The SQL within this statement must be formatted to be a single line (no linebreaks).
 
 5. Then after setting this, move onto set the Report Query Expression. Now see the dynamism of the query could be provided to the whole query or a portion of query so accordingly place the expression .The parameter containing the conditional expression should be used as the expression and it should be denoted as $P!{name of the param containing expression}
