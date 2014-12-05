@@ -281,10 +281,11 @@ IMportant note...
 
 If you're terminating ssh at the LB and passing HTTP to the backend you may need to use ShibURLScheme as in
 
+        ShibURLScheme https
         <Directory /var/www/kbplus/shibboleth>
           AllowOverride None
           AuthType shibboleth
-          ShibURLScheme https
+          
           ShibRequestSetting requireSession 1
           require valid-user
         </Directory>
