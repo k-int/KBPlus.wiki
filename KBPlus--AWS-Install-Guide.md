@@ -274,3 +274,19 @@ And
 
 
 https://github.com/aaronzirbes/grails-spring-security-shibboleth-native-sp/blob/master/src/java/edu/umn/shibboleth/sp/ShibbolethAuthenticationFilter.java
+
+
+
+IMportant note...
+
+If you're terminating ssh at the LB and passing HTTP to the backend you may need to use ShibURLScheme as in
+
+        <Directory /var/www/kbplus/shibboleth>
+          AllowOverride None
+          AuthType shibboleth
+          ShibURLScheme https
+          ShibRequestSetting requireSession 1
+          require valid-user
+        </Directory>
+
+To get the correctly forwarded auth challenge.
