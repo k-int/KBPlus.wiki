@@ -290,4 +290,8 @@ If you're terminating ssh at the LB and passing HTTP to the backend you may need
           require valid-user
         </Directory>
 
-To get the correctly forwarded auth challenge.
+To get the correctly forwarded auth challenge. Also you must set server name (Or ShibURLScheme will point to https://x.y.z:80 which won't work. To do this, the following stanza at the top of the vhosts file worked for us::
+
+ServerName https://kbplus.k-int.com
+UseCanonicalName On
+
