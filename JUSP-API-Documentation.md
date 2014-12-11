@@ -1,5 +1,10 @@
 # JUSP API Documentation
 
+[jusp - titleInfo](#jusp/titleInfo)
+[jusp - titleInstitutionProvider](#jusp/titleInstitutionProvider)
+
+
+
 ##jusp/titleInfo
 
 Description:
@@ -49,4 +54,4 @@ returns:
         </form>
 
 
-
+## jusp/titleInstitutionProvider
