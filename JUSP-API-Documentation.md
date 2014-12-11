@@ -44,19 +44,18 @@ _Returns_:
 
 **HTML**
 
-        <form action="/demo/jusp/changeStatus" method="post" name="isCoreForm" id="isCoreForm" >
-          <input type='hidden' name='orgtiID' value="2"/>
-          <input type='hidden' name='jusp_ti' value="5430"/>
-          <input type='hidden' name='jusp_org' value=""/>
-          
-            Core Status: <select name="core" id="core" >
-        <option value="Yes" >Yes</option>
-        <option value="No" selected="selected" >No</option>
-        </select>
-            <br></br><input type="submit" value="Change status"/>
-            
-        </form>
-
+    <g:form name="kb_core_form" action="changeIsCoreStatus" contoller = "${controller}">
+    	<input type='hidden' name='orgtiID' value="${orgtitle?.id}"/>
+    	<input type='hidden' name='jusp_ti' value="${params.jusp_ti}"/>
+    	<input type='hidden' name='jusp_inst' value="${params.jusp_inst}"/>
+    	<g:if test="${orgtitle}">
+        <span id="kb_core_status" >Core Status: <g:select id="kb_core_select" name="core" from="${['Yes','No']}"  value="${orgtitle?.isCore == true ? 'Yes' : 'No'}"/> </span>
+        <input type="submit" name="kb_core_submit" value="Change status"/>
+        </g:if>
+        <g:else>
+        	<span id="kb_core_error"> Jusp Identifiers ${wrongIDs} don't match KB+ records.</span>
+        </g:else>
+    </g:form>
 
 <a name="titleInstitutionProvider"/>
 ## jusp/titleInstitutionProvider
@@ -103,7 +102,7 @@ _Returns_:
 
 _Description:_
 
-This function is used by the 'isCoreForm' returned by [jusp/titleInfo](#titleInfo). It will change the current OrgTitleInstance isCore status,to the selected value.
+This function is used by the 'kb_core_form' returned by [jusp/titleInfo](#titleInfo). It will change the current OrgTitleInstance isCore status,to the selected value.
 
 
 _Parameters:_
