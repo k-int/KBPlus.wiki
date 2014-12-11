@@ -19,7 +19,7 @@ _Parameters_:
 
 _Example_:
 
-`http://localhost:8080/demo/jusp/titleInfo?jusp_ti=5430&jusp_inst=abd&format=json `
+`jusp/titleInfo?jusp_ti=5430&jusp_inst=abd&format=json `
 
 _Returns_:
 
@@ -71,7 +71,7 @@ _Parameters_:
 
 _Example_:
 
-`http://localhost:8080/demo/jusp/TitleInstitutionProvider?jusp_ti=5430&jusp_inst=abd&format=json `
+`jusp/TitleInstitutionProvider?jusp_ti=5430&jusp_inst=abd&format=json `
 
 _Returns_:
 
