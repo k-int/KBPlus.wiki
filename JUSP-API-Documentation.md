@@ -5,6 +5,7 @@
 
 [jusp - titleInstitutionProvider](#titleInstitutionProvider)
 
+[jusp - changeIsCoreStatus](#changeIsCoreStatus)
 
 <a name="titleInfo"/>
 ##jusp/titleInfo
@@ -94,4 +95,21 @@ _Returns_:
 
 **HTML**
 
-       
+
+<a name="changeIsCoreStatus"/>
+## jusp/changeIsCoreStatus
+
+ **This function is used by titleInfo html form, and shouldn't be accessed directly**
+
+_Description:_
+
+This function is used by the 'isCoreForm' returned by [jusp/titleInfo](#titleInfo). It will change the current OrgTitleInstance isCore status,to the selected value.
+
+
+_Parameters:_
+* orgtiID: The OrgTitleInstance id that will be changed
+* core: The new isCore value. If 'Yes' will be set to `true`, `false` otherwise
+
+_Returns:_
+
+Redirects to titleInfo page. If changed the updated isCore value should be visible.
