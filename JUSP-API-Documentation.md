@@ -18,7 +18,8 @@ _Parameters_:
 * format: response format, json/html
 
 _Example_:
-http://localhost:8080/demo/jusp/titleInfo?jusp_ti=5430&jusp_inst=abd&format=json 
+
+`http://localhost:8080/demo/jusp/titleInfo?jusp_ti=5430&jusp_inst=abd&format=json `
 
 _Returns_:
 
@@ -69,7 +70,8 @@ _Parameters_:
 * format: response format, json/html
 
 _Example_:
-http://localhost:8080/demo/jusp/TitleInstitutionProvider?jusp_ti=5430&jusp_inst=abd&format=json 
+
+`http://localhost:8080/demo/jusp/TitleInstitutionProvider?jusp_ti=5430&jusp_inst=abd&format=json `
 
 _Returns_:
 
