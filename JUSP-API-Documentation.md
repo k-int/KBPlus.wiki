@@ -1,7 +1,7 @@
 # JUSP API Documentation
 
-[jusp - titleInfo](#jusp/titleInfo)
-[jusp - titleInstitutionProvider](#jusp/titleInstitutionProvider)
+[jusp - titleInfo](#jusptitleInfo)
+[jusp - titleInstitutionProvider](#jusptitleInstitutionProvider)
 
 
 
