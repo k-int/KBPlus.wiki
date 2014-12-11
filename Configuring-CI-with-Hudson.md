@@ -35,6 +35,8 @@ Create a new job named 'KB-Build' and under 'Cascading Job' select 'KB-Template'
 
   Ideally we would want to switch versions using GVM. Due difficulties using GVM through hudson we are directly pointing      to grails installation. 
 
+* * Another option is to use Grails Plugin, and set the grails version to be used for the job from there. See [grails plugin](#grailsplugin) for details.
+
 * Under 'Post-build Actions' select 'Build other jobs', and enter the name of the Unit tests job (eg KB-Unit_Tests)
 
 Save the configuration and move to the creation of Unit_Test job.
@@ -48,6 +50,8 @@ Repeat the process for creating a new Job, and add 'KB-Template' again.
     ` cd app`
     `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print $2}')`
     `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails test-app unit:`
+
+* * Another option is to use Grails Plugin, and set the grails version to be used for the job from there. See [grails plugin](#grailsplugin) for details.
 
 * Under 'Post-build Actions' select 'Build other jobs' and type KB-Functional_tests
 
@@ -86,11 +90,17 @@ We are going to use four shell steps for the functional tests.
 
     `cd app`
     `GRAILS_BUILD_VERSION=$(grep app.grails.version application.properties |  awk -F= '{print }')`
-    `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails -Dserver.port=19080 test-app functional:`
+    `/var/lib/hudson/.gvm/grails/${GRAILS_BUILD_VERSION}/bin/grails -Dserver.port=19080 test-app 
+functional:`
 
+* * Another option is to use Grails Plugin, and set the grails version to be used for the job from there. See [grails plugin](#grailsplugin) for details.
 
 #### Running tests without deployed instance
 
 Since the functional tests are initialized without a deployed KB+, the database specified at demo-config.groovy is going to be <b>dropped</b> (by default its looking at 'KBPlusTest' and any existing data will be lost. Therefore, make sure you are using a testing database. 
 
 ### Setup complete
+
+### <a name="grailsplugin">Grails Plugin</a>
+
+Grails plugin allows to easily control the version of grails that will be used for given jobs. Install it  as any plugin. Then from Hudson 'Configure System' menu, find the 'Grails' section, and use 'Add grails' to add installations. For each grails version, point it to the .gvm installation directory. GVM is a great and simple tool for installing and changing different grails versions on the same system. For more information check [gvm website](http://gvmtool.net/).
