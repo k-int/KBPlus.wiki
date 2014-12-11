@@ -1,10 +1,12 @@
 # JUSP API Documentation
 
-[jusp - titleInfo](#jusptitleInfo)
-[jusp - titleInstitutionProvider](#jusptitleInstitutionProvider)
+##### Contents
+[jusp - titleInfo](#titleInfo)
+
+[jusp - titleInstitutionProvider](#titleInstitutionProvider)
 
 
-
+<a name="titleInfo"/>
 ##jusp/titleInfo
 
 Description:
@@ -54,4 +56,40 @@ returns:
         </form>
 
 
+<a name="titleInstitutionProvider"/>
 ## jusp/titleInstitutionProvider
+
+Description:
+* Given a jusp title id, a jusp institution identifier and optionally a jusp provider id, it returns a list maps of TitleInstitutionProvider json objects as keys, with a list of core dates as values.
+
+params:
+* jusp_ti: jusp title id 
+* jusp_inst: jusp institution identifier
+* (optional)jusp_prov: jusp content provider id
+* format: response format, json/html
+
+example:
+http://localhost:8080/demo/jusp/TitleInstitutionProvider?jusp_ti=5430&jusp_inst=abd&format=json 
+
+returns:
+
+**JSON**
+
+        {
+          "listOfTip": {
+            "com.k_int.kbplus.TitleInstitutionProvider : 1": [{
+              "class": "com.k_int.kbplus.CoreAssertion",
+              "id": 1,
+              "endDate": "2013-12-31T23:59:59Z",
+              "startDate": "2013-01-01T00:00:00Z",
+              "tiinp": {
+                "class": "TitleInstitutionProvider",
+                "id": 1
+              }
+            }]
+          }
+        }
+
+**HTML**
+
+       
