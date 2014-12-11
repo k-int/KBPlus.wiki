@@ -9,18 +9,18 @@
 <a name="titleInfo"/>
 ##jusp/titleInfo
 
-Description:
+_Description_:
 * Returns an OrgTitleInstance object, which holds references to an Org and a TitleInstance, with a boolean isCore attribute set to true or false. If no entry exists for given jusp_ti and jusp_inst, a new will be created with isCore:false, and returned.
 
-params:
+_Parameters_:
 * jusp_ti: jusp title id 
 * jusp_inst: jusp institution identifier
 * format: response format, json/html
 
-example:
+_Example_:
 http://localhost:8080/demo/jusp/titleInfo?jusp_ti=5430&jusp_inst=abd&format=json 
 
-returns:
+_Returns_:
 
 **JSON**
 
@@ -59,19 +59,19 @@ returns:
 <a name="titleInstitutionProvider"/>
 ## jusp/titleInstitutionProvider
 
-Description:
+_Description_:
 * Given a jusp title id, a jusp institution identifier and optionally a jusp provider id, it returns a list maps of TitleInstitutionProvider json objects as keys, with a list of core dates as values.
 
-params:
+_Parameters_:
 * jusp_ti: jusp title id 
 * jusp_inst: jusp institution identifier
 * (optional)jusp_prov: jusp content provider id
 * format: response format, json/html
 
-example:
+_Example_:
 http://localhost:8080/demo/jusp/TitleInstitutionProvider?jusp_ti=5430&jusp_inst=abd&format=json 
 
-returns:
+_Returns_:
 
 **JSON**
 
