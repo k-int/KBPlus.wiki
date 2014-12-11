@@ -107,7 +107,7 @@ This function is used by the 'isCoreForm' returned by [jusp/titleInfo](#titleInf
 
 
 _Parameters:_
-* orgtiID: The OrgTitleInstance id that will be changed
+* orgtiID: The OrgTitleInstance id that will be edited
 * core: The new isCore value. If 'Yes' will be set to `true`, `false` otherwise
 
 _Returns:_
