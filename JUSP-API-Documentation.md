@@ -7,6 +7,12 @@
 
 [jusp - changeIsCoreStatus](#changeIsCoreStatus)
 
+[jusp - addCoreAssertionDates](#addCoreAssertionDates)
+
+[jusp - titleInstProvCoreStatus](#titleInstProvCoreStatus)
+
+
+
 <a name="titleInfo"/>
 ##jusp/titleInfo
 
@@ -134,3 +140,12 @@ _Parameters:_
 _Returns:_
 
 Redirects to titleInfo page. If changed the updated isCore value should be visible.
+
+
+<a name="titleInstProvCoreStatus"/>
+## jusp/titleInstProvCoreStatus
+
+
+
+<a name="addCoreAssertionDates"/>
+## jusp/addCoreAssertionDates
