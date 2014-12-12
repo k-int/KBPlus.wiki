@@ -7,9 +7,9 @@
 
 [jusp - changeIsCoreStatus](#changeIsCoreStatus)
 
-[jusp - addCoreAssertionDates](#addCoreAssertionDates)
-
 [jusp - titleInstProvCoreStatus](#titleInstProvCoreStatus)
+
+[jusp - addCoreAssertionDates](#addCoreAssertionDates)
 
 
 
@@ -145,7 +145,28 @@ Redirects to titleInfo page. If changed the updated isCore value should be visib
 <a name="titleInstProvCoreStatus"/>
 ## jusp/titleInstProvCoreStatus
 
+_Description:_
 
+Given the details for a TitleInstitutionProvider entry, it will evaluate CoreStatus for a given lookupDate, or today if none provided, and return `true` or `false`. The evaluation looks for the lookup date to be in range of one of the CoreAssertion dates of the given TIP.
+
+_Parameters:_
+
+* jusp_ti: Jusp title id
+* jusp_inst: Jusp institution identifier
+* (optional)jusp_prov: Jusp content provider
+* (optional) lookupDate: The date to use for CoreStatus evaluation.Expected in `yyyy-MM-dd` format
+
+
+_Example:_
+
+`jusp/titleInstProvCoreStatus?jusp_ti=5430&jusp_inst=abd&lookupDate=2014'
+
+_Returns:_
+
+    {
+       "coreStatus": false,
+       "status": "OK"
+    }
 
 <a name="addCoreAssertionDates"/>
 ## jusp/addCoreAssertionDates
