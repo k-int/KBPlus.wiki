@@ -159,7 +159,7 @@ _Parameters:_
 
 _Example:_
 
-`jusp/titleInstProvCoreStatus?jusp_ti=5430&jusp_inst=abd&lookupDate=2014'
+`jusp/titleInstProvCoreStatus?jusp_ti=5430&jusp_inst=abd&lookupDate=2014`
 
 _Returns:_
 
@@ -168,5 +168,47 @@ _Returns:_
        "status": "OK"
     }
 
+_Errors:_
+
+Will return `status:ERROR` when something is wrong, and also an error message.
+
+    {
+       "error": "Please provide all the required parameters, jusp_ti, jusp_inst.",
+       "status": "ERROR"
+    }
+
 <a name="addCoreAssertionDates"/>
 ## jusp/addCoreAssertionDates
+
+_Description:_
+
+Given the details for a TitleInstitutionProvider, a `core_start` and optionally a `core_end` date, it will try to either extend current CoreAssertion dates if possible, else it will create a new one to represent this range. If no `core_end` date is provided, the CoreAssertion date will be null.
+
+_Parameters:_
+
+* jusp_ti: Jusp title id
+* jusp_inst: Jusp institution identifier
+* (optional) jusp_prov: Jusp content provider
+* core_start: The start date for the CoreAssertion
+* (optional) core_end: The end date for CoreAssertion.
+
+_Example:_
+
+`jusp/addCoreAssertionDates?jusp_ti=5430&jusp_inst=abd&core_start=1991-1-1&core_end=1992-2-2`
+
+_Returns:_
+
+    {
+      "coreStatus": true,
+      "status": "OK"
+    }
+
+_Errors:_
+
+Will return `status:ERROR` when something is wrong, and also an error message.
+
+    {
+       "error": "Please provide all the required parameters, jusp_ti, jusp_inst, core_start, core_end.",
+       "status": "ERROR"
+    }
+
