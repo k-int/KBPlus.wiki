@@ -182,7 +182,7 @@ Will return `status:ERROR` when something is wrong, and also an error message.
 
 _Description:_
 
-Given the details for a TitleInstitutionProvider, a `core_start` and optionally a `core_end` date, it will try to either extend current CoreAssertion dates if possible, else it will create a new one to represent this range. If no `core_end` date is provided, the CoreAssertion date will be null.
+Given the details for a TitleInstitutionProvider, a `core_start` and optionally a `core_end` date, it will try to either extend current CoreAssertion dates if possible, else it will create a new one to represent this range. If no `core_end` date is provided, the CoreAssertion date will be null. Dates need to be in `yyyy-MM-dd` format.
 
 _Parameters:_
 
