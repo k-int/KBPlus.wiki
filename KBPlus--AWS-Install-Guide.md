@@ -81,7 +81,7 @@ Set up virtual host file for the new domain. In this case, we're setting up http
         BrowserMatch "MSIE [17-9]" ssl-unclean-shutdown
     </VirtualHost>
 
-Create the dirextory for your index.html, in this case, /var/www/kbplus and set up an index.html so you can test the https config.
+Create the directory for your index.html, in this case, /var/www/kbplus and set up an index.html so you can test the https config.
 
 Copy your real cert files as sent by a [CA](http://en.wikipedia.org/wiki/Certificate_authority) to /etc/ssl/certs/ This is normally <site>.pem, <site.key> and ca.pem
 
@@ -220,7 +220,7 @@ KB+ uses elasticsearch to provide faceted full text search over titles, packages
 
 Once downloaded, you can install with 
 
-     dpkg -install ./elasticsearch-file-you-downloaded.deb
+     dpkg --install ./elasticsearch-file-you-downloaded.deb
 
 The default install will set up ES to start with the machine and use a default cluster name of "elasticsearch". The cluster name should tally with aggr.es.cluster in the demo-config.groovy file (See Tomcat App Config below). By default, this is set to elasticsearch also, so the defaults should work fine for you.
 
@@ -277,7 +277,7 @@ https://github.com/aaronzirbes/grails-spring-security-shibboleth-native-sp/blob/
 
 
 
-IMportant note...
+Important note...
 
 If you're terminating ssh at the LB and passing HTTP to the backend you may need to use ShibURLScheme as in
 
@@ -290,8 +290,7 @@ If you're terminating ssh at the LB and passing HTTP to the backend you may need
           require valid-user
         </Directory>
 
-To get the correctly forwarded auth challenge. Also you must set server name (Or ShibURLScheme will point to https://x.y.z:80 which won't work. To do this, the following stanza at the top of the vhosts file worked for us::
+To get the correctly forwarded auth challenge. Also you must set server name (Or ShibURLScheme will point to https://x.y.z:80 which won't work). To do this, the following stanza at the top of the vhosts file worked for us:
 
-ServerName https://kbplus.k-int.com
-UseCanonicalName On
-
+    ServerName https://kbplus.k-int.com
+    UseCanonicalName On
