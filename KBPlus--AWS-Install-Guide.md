@@ -224,7 +224,7 @@ Once downloaded, you can install with
 
 The default install will set up ES to start with the machine and use a default cluster name of "elasticsearch". The cluster name should tally with aggr.es.cluster in the demo-config.groovy file (See Tomcat App Config below). By default, this is set to elasticsearch also, so the defaults should work fine for you.
 
-After elastic search has been installed, the es_mappings need to be copied. From KBPlus repo, copy conf_hints/es_mappings contents to elasticsearch conf/mappings/kbplus .
+After elastic search has been installed, the es_mappings need to be copied. From KBPlus repo, copy [`conf_hints/es_mappings/`](https://github.com/k-int/KBPlus/tree/newdev/conf_hints/es_mappings) contents to `elasticsearch conf/mappings/kbplus` (eg to `/etc/elasticsearch/mappings/kbplus/` when using [default paths](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-dir-layout.html#default-paths)) .
 
 ## elasticsearch.yml
 
