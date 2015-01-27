@@ -20,7 +20,7 @@ _Description_:
 * Returns an OrgTitleInstance object, which holds references to an Org and a TitleInstance, with a boolean isCore attribute set to true or false. If no entry exists for given jusp_ti and jusp_inst, a new will be created with isCore:false, and returned.
 
 _Parameters_:
-* jusp_ti: jusp title id 
+* jusp_ti: jusp title identifier 
 * jusp_inst: jusp institution identifier
 * format: response format, json/html
 
@@ -67,10 +67,10 @@ _Returns_:
 ## jusp/titleInstitutionProvider
 
 _Description_:
-* Given a jusp title id, a jusp institution identifier and optionally a jusp provider id, it returns a list maps of TitleInstitutionProvider json objects as keys, with a list of core dates as values.
+* Given a jusp title identifier, a jusp institution identifier and optionally a jusp provider id, it returns a list maps of TitleInstitutionProvider json objects as keys, with a list of core dates as values.
 
 _Parameters_:
-* jusp_ti: jusp title id 
+* jusp_ti: jusp title identifier
 * jusp_inst: jusp institution identifier
 * (optional)jusp_prov: jusp content provider id
 * format: response format, json/html
@@ -151,7 +151,7 @@ Given the details for a TitleInstitutionProvider entry, it will evaluate CoreSta
 
 _Parameters:_
 
-* jusp_ti: Jusp title id
+* jusp_ti: Jusp title identifier
 * jusp_inst: Jusp institution identifier
 * (optional)jusp_prov: Jusp content provider
 * (optional) lookupDate: The date to use for CoreStatus evaluation.Expected in `yyyy-MM-dd` format
@@ -186,7 +186,7 @@ Given the details for a TitleInstitutionProvider, a `core_start` and optionally 
 
 _Parameters:_
 
-* jusp_ti: Jusp title id
+* jusp_ti: Jusp title identifier
 * jusp_inst: Jusp institution identifier
 * (optional) jusp_prov: Jusp content provider
 * core_start: The start date for the CoreAssertion
