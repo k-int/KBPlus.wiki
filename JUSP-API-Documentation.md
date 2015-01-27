@@ -159,7 +159,7 @@ _Parameters:_
 
 _Example:_
 
-`jusp/titleInstProvCoreStatus?jusp_ti=5430&jusp_inst=abd&lookupDate=2014`
+`jusp/titleInstProvCoreStatus?jusp_ti=5430&jusp_inst=abd&lookupDate=2014-10-15`
 
 _Returns:_
 
