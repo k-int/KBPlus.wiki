@@ -177,7 +177,7 @@ _Returns:_
 
 _Errors:_
 
-Will return `status:ERROR` when something is wrong, and also an error message.
+Will return `status:error` when something is wrong, and also an error message under data.
 
     {
        "data": "Please provide all the required parameters, jusp_ti, jusp_inst.",
@@ -237,7 +237,7 @@ _Returns:_
 
 _Errors:_
 
-Will return `status:ERROR` when something is wrong, and also an error message.
+Will return `status:error` when something is wrong, and also an error message under data.
 
     {
        "data": "Please provide all the required parameters, jusp_ti, jusp_inst, core_start, core_end.",
