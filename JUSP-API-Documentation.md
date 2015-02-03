@@ -227,8 +227,8 @@ _Example:_
 _Returns:_
 
     {
-      "coreStatus": true,
-      "status": "OK"
+      "data": true,
+      "status": "ok"
     }
 
 _Errors:_
@@ -236,6 +236,6 @@ _Errors:_
 Will return `status:ERROR` when something is wrong, and also an error message.
 
     {
-       "error": "Please provide all the required parameters, jusp_ti, jusp_inst, core_start, core_end.",
-       "status": "ERROR"
+       "data": "Please provide all the required parameters, jusp_ti, jusp_inst, core_start, core_end.",
+       "status": "error"
     }
