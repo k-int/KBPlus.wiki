@@ -84,20 +84,22 @@ _Returns_:
 
 **JSON**
 
-        {
-          "listOfTip": {
-            "com.k_int.kbplus.TitleInstitutionProvider : 1": [{
-              "class": "com.k_int.kbplus.CoreAssertion",
-              "id": 1,
-              "endDate": "2013-12-31T23:59:59Z",
-              "startDate": "2013-01-01T00:00:00Z",
-              "tiinp": {
-                "class": "TitleInstitutionProvider",
-                "id": 1
-              }
-            }]
+    {
+      "data": {
+        "com.k_int.kbplus.TitleInstitutionProvider : 2": [{
+          "class": "com.k_int.kbplus.CoreAssertion",
+          "id": 2,
+          "endDate": "2013-12-31T23:59:59Z",
+          "startDate": "2013-01-01T00:00:00Z",
+          "tiinp": {
+            "class": "com.k_int.kbplus.TitleInstitutionProvider",
+            "id": 2
           }
-        }
+        }]
+      },
+      "status": "ok",
+      "count": 1
+    }
 
 **HTML**
 
@@ -165,9 +167,8 @@ _Example:_
 _Returns:_
 
     {
-       "coreStatus": false,
-       "status": "OK"
-
+      "data": false,
+      "status": "ok"
     }
 
 _Errors:_
@@ -175,8 +176,8 @@ _Errors:_
 Will return `status:ERROR` when something is wrong, and also an error message.
 
     {
-       "error": "Please provide all the required parameters, jusp_ti, jusp_inst.",
-       "status": "ERROR"
+       "data": "Please provide all the required parameters, jusp_ti, jusp_inst.",
+       "status": "error"
     }
 
 <a name="coreTitles"/>
@@ -198,7 +199,11 @@ _Example:_
 
 _Returns:_
 
-
+    {
+      "data": ["5424", "5430"],
+      "status": "ok",
+      "count": 2
+    }
 
 <a name="addCoreAssertionDates"/>
 ## jusp/addCoreAssertionDates
@@ -234,4 +239,3 @@ Will return `status:ERROR` when something is wrong, and also an error message.
        "error": "Please provide all the required parameters, jusp_ti, jusp_inst, core_start, core_end.",
        "status": "ERROR"
     }
-
