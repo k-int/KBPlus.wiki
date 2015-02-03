@@ -51,18 +51,19 @@ _Returns_:
 
 **HTML**
 
-    <g:form name="kb_core_form" action="changeIsCoreStatus" contoller = "${controller}">
-    	<input type='hidden' name='orgtiID' value="${orgtitle?.id}"/>
-    	<input type='hidden' name='jusp_ti' value="${params.jusp_ti}"/>
-    	<input type='hidden' name='jusp_inst' value="${params.jusp_inst}"/>
-    	<g:if test="${orgtitle}">
-        <span id="kb_core_status" >Core Status: <g:select id="kb_core_select" name="core" from="${['Yes','No']}"  value="${orgtitle?.isCore == true ? 'Yes' : 'No'}"/> </span>
-        <input type="submit" name="kb_core_submit" value="Change status"/>
-        </g:if>
-        <g:else>
-        	<span id="kb_core_error"> Jusp Identifiers ${wrongIDs} don't match KB+ records.</span>
-        </g:else>
-    </g:form>
+    <form action="/demo/jusp/changeIsCoreStatus" method="post" name="kb_core_form" id="kb_core_form" >
+        <input type='hidden' name='orgtiID' value="1"/>
+        <input type='hidden' name='jusp_ti' value="5430"/>
+        <input type='hidden' name='jusp_inst' value="abd"/>
+        
+        <span id="kb_core_status" >Core Status: 
+        <select id="kb_core_select" name="core" >
+          <option value="Yes" >Yes</option>
+          <option value="No" selected="selected" >No</option>
+        </select>
+        </span>
+        <input type="submit" name="kb_core_submit" value="Change status"/>    
+    </form>
 
 <a name="titleInstitutionProvider"/>
 ## jusp/titleInstitutionProvider
