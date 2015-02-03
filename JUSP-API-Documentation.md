@@ -112,19 +112,23 @@ _Returns_:
             <td>End Date</td>
           </tr>
         </thead>
-        <tbody>
-          <g:each in="${listOfTip}" var="tipmap">
-          	<g:each in="${tipmap.value}" var="coreDate">
+        <tbody>              	
             <tr>
-              <td>${coreDate.tiinp.id}</td>
-              <td>${coreDate.id}</td>
-              <td><g:formatDate format="yyyy-MM-dd" date="${coreDate.startDate}"/></td>
-              <td><g:formatDate format="yyyy-MM-dd" date="${coreDate.endDate}"/></td>
+              <td>2</td>
+              <td>6558</td>
+              <td>1991-01-01</td>
+              <td>1992-02-02</td>
             </tr>
-            </g:each>
-          </g:each>
+            
+            <tr>
+              <td>2</td>
+              <td>2</td>
+              <td>2013-01-01</td>
+              <td>2013-12-31</td>
+            </tr>                    
         </tbody>
       </table>
+
 
 <a name="changeIsCoreStatus"/>
 ## jusp/changeIsCoreStatus
