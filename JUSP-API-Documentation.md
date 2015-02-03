@@ -33,21 +33,22 @@ _Returns_:
 
 **JSON**
 
-      {
-        "orgtitle": {
-          "class": "com.k_int.kbplus.OrgTitleInstance",
-          "id": 2,
-          "isCore": false,
-          "org": {
-            "class": "Org",
-            "id": 486
-          },
-          "title": {
-            "class": "TitleInstance",
-            "id": 4790
-          }
+    {
+      "data": {
+        "class": "com.k_int.kbplus.OrgTitleInstance",
+        "id": 1,
+        "isCore": false,
+        "org": {
+          "class": "com.k_int.kbplus.Org",
+          "id": 486
+        },
+        "title": {
+          "class": "com.k_int.kbplus.TitleInstance",
+          "id": 4790
         }
-      }
+      },
+      "status": "ok"
+    }
 
 **HTML**
 
