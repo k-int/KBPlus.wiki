@@ -11,6 +11,7 @@
 
 [jusp - addCoreAssertionDates](#addCoreAssertionDates)
 
+[jusp - coreTitles](#coreTitles)
 
 
 <a name="titleInfo"/>
@@ -166,6 +167,7 @@ _Returns:_
     {
        "coreStatus": false,
        "status": "OK"
+
     }
 
 _Errors:_
@@ -176,6 +178,27 @@ Will return `status:ERROR` when something is wrong, and also an error message.
        "error": "Please provide all the required parameters, jusp_ti, jusp_inst.",
        "status": "ERROR"
     }
+
+<a name="coreTitles"/>
+## jusp/coreTitles
+
+_Description:_
+
+Return all available jusp title identifiers, for the given institution and the given core date range.
+
+_Parameters:_
+
+* jusp_inst: Jusp institution identifier
+* core_start: The earliest core start date for results
+* core_end: The latest core end date for results
+
+_Example:_
+
+`/jusp/coreTitles?jusp_inst=abd&core_start=2013-2-1&core_end=2013-6-1`
+
+_Returns:_
+
+
 
 <a name="addCoreAssertionDates"/>
 ## jusp/addCoreAssertionDates
