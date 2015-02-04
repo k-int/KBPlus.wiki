@@ -161,7 +161,7 @@ _Errors:_
 Will return `status:error` when something is wrong, and also an error message under data.
 
     {
-       "data": "Please provide all the required parameters, jusp_ti, jusp_inst.",
+       "data": "Required parameters: jusp_ti, jusp_inst, (optional) lookupDate ",
        "status": "error"
     }
 
