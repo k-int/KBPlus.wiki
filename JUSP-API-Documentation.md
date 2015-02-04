@@ -5,8 +5,6 @@
 
 [jusp - titleInstitutionProvider](#titleInstitutionProvider)
 
-[jusp - changeIsCoreStatus](#changeIsCoreStatus)
-
 [jusp - titleInstProvCoreStatus](#titleInstProvCoreStatus)
 
 [jusp - addCoreAssertionDates](#addCoreAssertionDates)
@@ -130,25 +128,6 @@ _Returns_:
             </tr>                    
         </tbody>
       </table>
-
-
-<a name="changeIsCoreStatus"/>
-## jusp/changeIsCoreStatus
-
- **This function is used by titleInfo html form, and shouldn't be accessed directly**
-
-_Description:_
-
-This function is used by the 'kb_core_form' returned by [jusp/titleInfo](#titleInfo). It will change the current OrgTitleInstance isCore status,to the selected value.
-
-
-_Parameters:_
-* orgtiID: The OrgTitleInstance id that will be edited
-* core: The new isCore value. If 'Yes' will be set to `true`, `false` otherwise
-
-_Returns:_
-
-Redirects to titleInfo page. If changed the updated isCore value should be visible.
 
 
 <a name="titleInstProvCoreStatus"/>
