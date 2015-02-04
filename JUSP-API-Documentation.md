@@ -228,20 +228,40 @@ _Parameters:_
 
 _Example:_
 
-`jusp/addCoreAssertionDates?jusp_ti=5430&jusp_inst=abd&core_start=1991-1-1&core_end=1992-2-2`
+`jusp/addCoreAssertionDates?jusp_ti=5430&jusp_inst=abd&core_start=2017-1-1&core_end=2018-2-5`
 
 _Returns:_
 
-    {
-      "data": true,
-      "status": "ok"
-    }
+      {
+        "data": [{
+          "class": "com.k_int.kbplus.CoreAssertion",
+          "id": 6560,
+          "endDate": "2018-02-05T00:00:00Z",
+          "startDate": "2017-01-01T00:00:00Z",
+          "tiinp": {
+            "class": "com.k_int.kbplus.TitleInstitutionProvider",
+            "id": 2
+          }
+        }, {
+          "class": "com.k_int.kbplus.CoreAssertion",
+          "id": 6559,
+          "endDate": "2015-02-05T00:00:00Z",
+          "startDate": "2015-01-01T00:00:00Z",
+          "tiinp": {
+            "class": "com.k_int.kbplus.TitleInstitutionProvider",
+            "id": 2
+          }
+        }],
+        "status": "ok",
+        "count": 2
+      }
 
 _Errors:_
 
 Will return `status:error` when something is wrong, and also an error message under data.
 
     {
-       "data": "Please provide all the required parameters, jusp_ti, jusp_inst, core_start, core_end.",
-       "status": "error"
+       "data": "Required parameters: jusp_ti, jusp_inst, core_start, (optional) core_end",
+       "status": "error",
+       "count": 0
     }
