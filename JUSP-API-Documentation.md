@@ -7,9 +7,10 @@
 
 [jusp - titleInstProvCoreStatus](#titleInstProvCoreStatus)
 
+[jusp - coreTitles](#coreTitles)
+
 [jusp - addCoreAssertionDates](#addCoreAssertionDates)
 
-[jusp - coreTitles](#coreTitles)
 
 
 <a name="titleInfo"/>
@@ -195,7 +196,7 @@ _Returns:_
 
 _Description:_
 
-Given the details for a TitleInstitutionProvider, a `core_start` and optionally a `core_end` date, it will try to either extend current CoreAssertion dates if possible, else it will create a new one to represent this range. If no `core_end` date is provided, the CoreAssertion date will be null. Dates need to be in `yyyy-MM-dd` format.
+Given the details for a TitleInstitutionProvider, a `core_start` and optionally a `core_end` date, it will try to either extend current CoreAssertion dates if possible, else it will create a new one to represent this range. If no `core_end` date is provided, the CoreAssertion date will be null. It returns the resulting list of CoreAssertions for the given TitleInstitutionProvider. Dates need to be in `yyyy-MM-dd` format.
 
 _Parameters:_
 
