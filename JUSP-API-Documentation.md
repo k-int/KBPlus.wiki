@@ -172,6 +172,7 @@ Will return `status:error` when something is wrong, and also an error message un
 _Description:_
 
 Return all available jusp title identifiers, for the given institution and the given core date range.
+Results include the TIP, its jusp title identifier, and the list of core assertion dates.
 
 _Parameters:_
 
@@ -186,9 +187,19 @@ _Example:_
 _Returns:_
 
     {
-      "data": ["5424", "5430"],
+      "data": "com.k_int.kbplus.TitleInstitutionProvider : 4": {
+      "jusp_id": ["633"],
+      "coreDateList": [{
+        "class": "com.k_int.kbplus.CoreAssertion",
+        "id": 4,
+        "endDate": "2009-12-31T23:59:59Z",
+        "startDate": "2009-01-01T00:00:00Z",
+        "tiinp": {
+          "class": "com.k_int.kbplus.TitleInstitutionProvider",
+          "id": 4
+        },
       "status": "ok",
-      "count": 2
+      "count": 1
     }
 
 <a name="addCoreAssertionDates"/>
