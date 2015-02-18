@@ -216,13 +216,14 @@ Edit $TOMCAT_HOME/bin/setenv.sh and make sure that JAVA_OPTS is set to at least
 
 Hat-Tip to colleagues at http://www.abes.fr/ for spotting this omission, and their patience in working through the issues.
 
-KB+ uses elasticsearch to provide faceted full text search over titles, packages and other objects in the system. Download the latest ES .deb from http://www.elasticsearch.org/download/
+KB+ uses elasticsearch to provide faceted full text search over titles, packages and other objects in the system.
 
-Once downloaded, you can install with 
+Either use the apt repository to download and install elasticsearch, or download manually.  Also configure boottime startup using `update-rc.d`:
 
-     dpkg --install ./elasticsearch-file-you-downloaded.deb
+* _Either_ [Repository](https://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html) _or_
+* [Manual download](https://www.elasticsearch.org/download) and [manual installation](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-service.html#_debian_ubuntu)
 
-The default install will set up ES to start with the machine and use a default cluster name of "elasticsearch". The cluster name should tally with aggr.es.cluster in the demo-config.groovy file (See Tomcat App Config below). By default, this is set to elasticsearch also, so the defaults should work fine for you.
+The cluster name should tally with aggr.es.cluster in the demo-config.groovy file (See Tomcat App Config below). By default, this is set to elasticsearch also, so the defaults should work fine for you.
 
 After elastic search has been installed, the es_mappings need to be copied. From KBPlus repo, copy [`conf_hints/es_mappings/`](https://github.com/k-int/KBPlus/tree/newdev/conf_hints/es_mappings) contents to `elasticsearch conf/mappings/kbplus` (eg to `/etc/elasticsearch/mappings/kbplus/` when using [default paths](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-dir-layout.html#default-paths)) .
 
