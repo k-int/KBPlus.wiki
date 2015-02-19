@@ -221,11 +221,11 @@ KB+ uses elasticsearch to provide faceted full text search over titles, packages
 Either use the apt repository to download and install elasticsearch, or download manually.  Also configure boottime startup using `update-rc.d`:
 
 * _Either_ [Repository](https://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html) _or_
-* [Manual download](https://www.elasticsearch.org/download) and [manual installation](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-service.html#_debian_ubuntu)
+* [Manual download](https://www.elasticsearch.org/download) and [manual installation](https://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-service.html#_debian_ubuntu)
 
 The cluster name should tally with aggr.es.cluster in the demo-config.groovy file (See Tomcat App Config below). By default, this is set to elasticsearch also, so the defaults should work fine for you.
 
-After elastic search has been installed, the es_mappings need to be copied. From KBPlus repo, copy [`conf_hints/es_mappings/`](https://github.com/k-int/KBPlus/tree/newdev/conf_hints/es_mappings) contents to `elasticsearch conf/mappings/kbplus` (eg to `/etc/elasticsearch/mappings/kbplus/` when using [default paths](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-dir-layout.html#default-paths)) .
+After elastic search has been installed, the es_mappings need to be copied. From KBPlus repo, copy [`conf_hints/es_mappings/`](https://github.com/k-int/KBPlus/tree/dev-integration/conf_hints/es_mappings) contents to `elasticsearch conf/mappings/kbplus` (eg to `/etc/elasticsearch/mappings/kbplus/` when using [default paths](https://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-dir-layout.html#default-paths)) .
 
 ## elasticsearch.yml
 
