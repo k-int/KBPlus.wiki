@@ -13,6 +13,8 @@ The procedure for importing a file such as this::
     + Reload data with references resolved
 
 
+Cols
+
     CID
     Title Name
     ti_id
