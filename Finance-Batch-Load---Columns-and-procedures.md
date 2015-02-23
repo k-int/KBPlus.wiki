@@ -3,20 +3,14 @@ Finance files contain columns such as the ones listed at the bottom of this page
 The procedure for importing a file such as this::
 
 + Pass 1
-
-++ Syntactic Checking
-
-++ Semantic Checking
-
-++ Resolve References
-
-+++ Subscription - extract any subscription references, decide if they map to an existing sub, a new one or should not be mapped
-
-+++ Others
+    + Syntactic Checking
+    + Semantic Checking
+    + Resolve References
+        + Subscription - extract any subscription references, decide if they map to an existing sub, a new one or should not be mapped
+    + Others
 
 + Pass 2
-
-++ Reload data with references resolved
+    + Reload data with references resolved
 
 
     CID
