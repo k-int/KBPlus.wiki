@@ -19,20 +19,20 @@ Cols
 | Source | Column | Import Column |
 |--------|--------|---------------|
 |SWETS|CID|costItemReference|
-|SWETS|    Title Name||
-|SWETS|    ti_id||
-|SWETS|    ISSN||
-|SWETS|    Subscription Number||
-|SWETS|    Subscription Status||
-|SWETS|    Your reference 1||
-|SWETS|    Your reference 2||
-|SWETS|    Your reference 3||
-|SWETS|    Your reference 4||
-|SWETS|    Expiry Date||
-|SWETS|    Publisher Name and Country||
-|SWETS|    Supplier Name||
-|SWETS|    Subscription Supply Type||
-|SWETS|    Publisher Reference Number||
+|SWETS|    Title Name|titleName|
+|SWETS|    ti_id|titleId.provider|
+|SWETS|    ISSN|titleId.issn|
+|SWETS|    Subscription Number|subscriptionId.provider|
+|SWETS|    Subscription Status|subscriptionStatus|
+|SWETS|    Your reference 1|ref.1|
+|SWETS|    Your reference 2|ref.2|
+|SWETS|    Your reference 3|ref.3|
+|SWETS|    Your reference 4|ref.4|
+|SWETS|    Expiry Date|expiryDate|
+|SWETS|    Publisher Name and Country|publisherName|
+|SWETS|    Supplier Name|supplierName|
+|SWETS|    Subscription Supply Type|supplyType|
+|SWETS|    Publisher Reference Number|publisherReference|
 |SWETS|    Ordered from Date||
 |SWETS|    Ordered from Volume||
 |SWETS|    Ordered from Issue||
