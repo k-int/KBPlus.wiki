@@ -14,8 +14,10 @@ The procedure for importing a file such as this::
 
 
 Cols
+| Source | Column | Import Column
+|--------|--------|---------------
+|SWETS|CID|costItemReference
 
-    CID
     Title Name
     ti_id
     ISSN
