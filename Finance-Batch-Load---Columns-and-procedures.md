@@ -14,9 +14,10 @@ The procedure for importing a file such as this::
 
 
 Cols
-| Source | Column | Import Column
-|--------|--------|---------------
-|SWETS|CID|costItemReference
+| Source | Column | Import Column |
+|--------|--------|---------------|
+|SWETS|CID|costItemReference|
+
 
     Title Name
     ti_id
