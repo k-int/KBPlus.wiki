@@ -212,7 +212,7 @@ _Description:_
 
 This function will return a csv file, with all the jusp titles, jusp institutions, and their core dates.
 Core dates will be a comma separated list, as seen on example bellow. 
-Currently the CSV file is ~1.5MB, and takes ~2s to download. The purpose of this call is to be used overnight by an automated service.
+Currently the CSV file is ~1.5MB, and takes ~5s to download, although these might vary over time. The purpose of this call is to be used overnight by an automated service.
 
 _Returns:_
 
