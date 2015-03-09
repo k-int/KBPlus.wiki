@@ -1,8 +1,6 @@
 # JUSP API Documentation
 
 ##### Contents
-[jusp - titleInfo](#titleInfo)
-
 [jusp - titleInstitutionProvider](#titleInstitutionProvider)
 
 [jusp - titleInstProvCoreStatus](#titleInstProvCoreStatus)
@@ -11,59 +9,8 @@
 
 [jusp - addCoreAssertionDates](#addCoreAssertionDates)
 
+[api - fetchAllTips](#fetchAllTips)
 
-
-<a name="titleInfo"/>
-##jusp/titleInfo
-
-_Description_:
-* Returns an OrgTitleInstance object, which holds references to an Org and a TitleInstance, with a boolean isCore attribute set to true or false. If no entry exists for given jusp_ti and jusp_inst, a new will be created with isCore:false, and returned.
-
-_Parameters_:
-* jusp_ti: jusp title identifier 
-* jusp_inst: jusp institution identifier
-* format: response format, json/html
-
-_Example_:
-
-`jusp/titleInfo?jusp_ti=5430&jusp_inst=abd&format=json `
-
-_Returns_:
-
-**JSON**
-
-    {
-      "data": {
-        "class": "com.k_int.kbplus.OrgTitleInstance",
-        "id": 1,
-        "isCore": false,
-        "org": {
-          "class": "com.k_int.kbplus.Org",
-          "id": 486
-        },
-        "title": {
-          "class": "com.k_int.kbplus.TitleInstance",
-          "id": 4790
-        }
-      },
-      "status": "ok"
-    }
-
-**HTML**
-
-    <form action="/demo/jusp/changeIsCoreStatus" method="post" name="kb_core_form" id="kb_core_form" >
-        <input type='hidden' name='orgtiID' value="1"/>
-        <input type='hidden' name='jusp_ti' value="5430"/>
-        <input type='hidden' name='jusp_inst' value="abd"/>
-        
-        <span id="kb_core_status" >Core Status: 
-        <select id="kb_core_select" name="core" >
-          <option value="Yes" >Yes</option>
-          <option value="No" selected="selected" >No</option>
-        </select>
-        </span>
-        <input type="submit" name="kb_core_submit" value="Change status"/>    
-    </form>
 
 <a name="titleInstitutionProvider"/>
 ## jusp/titleInstitutionProvider
@@ -256,3 +203,23 @@ Will return `status:error` when something is wrong, and also an error message un
        "status": "error",
        "count": 0
     }
+
+
+<a name="fetchAllTips"/>
+## api/fetchAllTips
+
+_Description:_
+
+This function will return a csv file, with all the jusp titles, jusp institutions, and their core dates.
+Core dates will be a comma separated list, as seen on example bellow. 
+Currently the CSV file is ~1.5MB, and takes ~2s to download. The purpose of this call is to be used overnight by an automated service.
+
+_Returns:_
+
+CSV named: kbplus_jusp_export_${date}.csv
+
+
+| JUSP Institution ID        | JUSP Title ID           | Core Dates  |
+| ------------- |:-------------:| -----:|
+| abd      | 5424 | 2013-01-01 &#124; 2013-12-31, 2009-01-01 &#124; 2009-12-31 |
+| abd      | 5430      |   2013-01-01 &#124; 2013-12-31 |
