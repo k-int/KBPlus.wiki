@@ -1,0 +1,1 @@
+This option ran two reports and emailed the results to a nominated user. Both reports have been DEPRECATED in favour of reports accessed via the Data Manager->Reports menu option.
