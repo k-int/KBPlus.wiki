@@ -1,0 +1,1 @@
+The Reports in KB+ accessed via the Data Managers->Reports menu are created using software called ‘Jasper Reports’. New reports can be added to the system by using the free ‘Jaspersoft Studio’  software (http://community.jaspersoft.com/project/jaspersoft-studio). For further details see documentation on [Jasper Reports](https://github.com/k-int/KBPlus/wiki/Jasper-Reports).
