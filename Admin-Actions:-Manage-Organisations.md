@@ -1,0 +1,1 @@
+Access a searchable list of all organisations in KB+. By clicking an organisation name in the list the administrator can edit some aspects of the organisations information - specifically they can change the ‘Org Type’ (to set if an organisation is a consortium) and to add Organisation Identifiers (e.g. the JUSP ID)
