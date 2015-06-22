@@ -7,6 +7,7 @@ The Admin Actions menu appears in the top bar of the KB+ screen. You will only s
 The options on the Admin Actions menu are listed below (click the heading for more detailed documentation on each action):
 
 * [[Manage Affiliation Requests|Admin Actions: Manage Affiliation Requests]]
+* [[System Settings|Admin Actions: System Settings]]
 * [[Manage Organisations|Admin Actions: Manage Organisations]]
 * [[Start ES Index Update|Admin Actions: Start ES Index Update]]
 * [[Show Affiliations|Admin Actions: Show Affiliations]]
