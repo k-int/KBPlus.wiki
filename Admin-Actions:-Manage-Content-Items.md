@@ -1,0 +1,1 @@
+‘Content Items’ are pieces of text that display in various places throughout KB+. The ‘Manage Content Items’ option lists these texts and allows you to edit existing content items or add new content items.
