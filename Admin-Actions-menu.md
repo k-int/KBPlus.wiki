@@ -1,6 +1,6 @@
-The 'Admin Actions' menu contains a number of actions related to the overall administration of the KB+ Application. It can only be accessed by a user with the 'ROLE_ADMIN' role in KB+ (for information on adding/removing user Roles see [["Admin Actions: User Details"|Admin Actions: User Details]].
+The 'Admin Actions' menu contains a number of actions related to the overall administration of the KB+ Application. It can only be seen and accessed by a user with the 'ROLE_ADMIN' role in KB+ (for information on adding/removing user Roles see [["Admin Actions: User Details"|Admin Actions: User Details]].
 
-The Admin Actions menu appears in the top bar of the KB+ screen
+The Admin Actions menu appears in the top bar of the KB+ screen. You will only see this option if you are logged in as a user with the 'ROLE_ADMIN' role.
 
 ![Illustration showing position of Admin Actions menu in KB+](https://knowledgebaseplus.files.wordpress.com/2015/06/screen-shot-2015-06-22-at-12-00-59.png)
 
