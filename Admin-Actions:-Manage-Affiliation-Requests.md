@@ -1,0 +1,1 @@
+Access a screen where requests from users to become affiliated with institutions can be granted or denied
