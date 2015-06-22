@@ -1,0 +1,3 @@
+This option drops the existing ElasticSearch index (which is used for the Package, Title and sitewide ‘Spotlight’ searches) and completely re-indexes KB+. This process is relatively quick (a few minutes) but while it is occurring searches which use the ElasticSearch index will be either empty or incomplete in terms of the results returned.
+
+This option is a complete reset of the search index which should only be used where there are issues with the current ElasticSearch index (e.g. missing entries) which cannot be resolved through other means.
