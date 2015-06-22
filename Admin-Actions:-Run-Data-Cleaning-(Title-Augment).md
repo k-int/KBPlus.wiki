@@ -1,0 +1,1 @@
+The ‘Run Data Cleaning (Title Augment)’ option attempts to look up each KB+ Title on SUNCAT and add a SUNCAT Identifier to the KB+ Title. Where this is successful a ‘link to SUNCAT’ option can be added to any Issue Entitlement pages linked to the Title.
