@@ -1,0 +1,1 @@
+This option is to convert the original KB+ ‘Core’ title information to the new Core mechanism implemented in KB+ 4.5 (May 2015).
