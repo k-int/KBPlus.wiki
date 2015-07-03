@@ -167,10 +167,16 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
     <!--APR library loader. Documentation at /docs/apr.html -->
     <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
 
-(Also uncomment the AJP Module running on port 8009 and disable tomcatAuthentication, stanza should be) 
+Also uncomment the AJP Module running on port 8009, disable tomcatAuthentication, and enable UTF-8, stanza should be
 
     <!-- Define an AJP 1.3 Connector on port 8009 -->
-    <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" tomcatAuthentication="false" packetSize="65536" />
+    <Connector port="8009"
+               protocol="AJP/1.3"
+               redirectPort="8443"
+               tomcatAuthentication="false"
+               packetSize="65536"
+               URIEncoding="UTF-8"
+    />
 
 
 Then edit the grails config for the app in this deployment
