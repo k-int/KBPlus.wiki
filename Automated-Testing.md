@@ -19,3 +19,6 @@ Functional tests are run with the command
 
 Note also that the functional tests refer to data files in the manual_test_data directory of the project, and a path relative to the grails project home directory is used. Therefore, tests should be run from the app directory at the top level of the project.
 
+**FF Version problems**: To use a specific version of FF for testing purposes, add to your demo-config.groovy  : 
+
+    geb.firefox=/home/user/path/to/ff 
