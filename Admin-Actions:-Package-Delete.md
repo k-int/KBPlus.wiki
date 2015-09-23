@@ -12,3 +12,7 @@ You can use the Name search to find the relevant package, and then click the 'Pr
 ![Screenshot of Delete Package confirmation](https://knowledgebaseplus.files.wordpress.com/2015/09/screen-shot-2015-09-23-at-15-46-00.png)
 
 This screen shows the details of the TIPPs and IEs that will be affected by the deletion (i.e. also deleted). If there are active (non-deleted) Subscriptions linked to the Package, these will also be displayed. You will only be offered the opportunity to 'Confirm Delete' if there are no active Subscriptions linked to the Package.
+
+If there are active Subscriptions linked to the Package these will need to be 'unlinked' from the package or deleted before you can continue.
+
+Once a Package has no active subscriptions linked to it you can click the 'Confirm Delete' button and this will delete the package and all associated TIPPs and IEs. This deletion is permanent and cannot be undone.
