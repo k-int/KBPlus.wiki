@@ -7,3 +7,6 @@ When you choose the 'Delete Package' option a list of all Packages on the system
 
 ![Screenshot of Delete Package](https://knowledgebaseplus.files.wordpress.com/2015/09/screen-shot-2015-09-22-at-15-46-24.png)
 
+You can use the Name search to find the relevant package, and then click the 'Prepare Delete' button. This will display information about the package you are about to delete.
+
+
