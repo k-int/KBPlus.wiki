@@ -9,7 +9,7 @@ This option will permanently remove from the system all Titles (TIs) which curre
 
 **This action cannot be reversed**, once the titles, TIPPs and IEs are deleted from the system they cannot be restored.
 
-Before selecting this option it is **highly recommended** that the list of Titles that are to be deleted is reviewed. This can be done by using 'Titles' option on the 'Data Managers' menu where you can view all Titles a status of 'Deleted'. A Title receives status of 'Deleted' is it is 'Deprecated' as part of a [[Title Merge|Admin Actions: Title Merge]] action.
+Before selecting this option it is **highly recommended** that the list of Titles that are to be deleted is reviewed. This can be done by using the [['Titles' option on the 'Data Managers'|Data Managers menu: Titles]] menu where you can view all Titles a status of 'Deleted'. A Title receives status of 'Deleted' is it is 'Deprecated' as part of a [[Title Merge|Admin Actions: Title Merge]] action.
 
 When the 'Expunge Deleted Titles' option is clicked, the work to permanently delete titles will start in the background immediately. There is no further warning for the Admin user, and the Admin user can carry on with other tasks while the job runs.
 
