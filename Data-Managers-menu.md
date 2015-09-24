@@ -20,4 +20,3 @@ The options on the Data Managers menu are listed below (click the heading for mo
 * [[Global Data Download [Packages]|Data Managers menu: Global Data Download [Packages]]]
 * [[Reports|Data Managers menu: Reports]]
 * [[Titles|Data Managers menu: Titles]]
-* [[|Data Managers menu: ]]
