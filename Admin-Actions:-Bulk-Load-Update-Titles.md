@@ -21,13 +21,13 @@ An example header for the csv file would be:
 
 For example to add 'zdb' IDs to existing journals in the system the upload might look like:
 ```
-title.id.issn,title.id.zdb
+title.id.ISSN,title.id.zdb
 1672-9145,21752564
 1755-0637,24188347
 ```
 OR
 ```
-title.title,title.id.eissn,title.id.zdb
+title.title,title.id.eISSN,title.id.zdb
 Acta Biochimica et Biophysica Sinica,1745-7270,21752564
 Adaptation,1755-0645,24188347
 ```
