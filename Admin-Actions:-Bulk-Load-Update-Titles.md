@@ -33,3 +33,5 @@ Adaptation,1755-0645,24188347
 ```
 
 Either of these would work. However in the first case if a line failed to match an existing title it would be ignored. In the second case (because of the 'title.title' column) if the line failed to match an existing title it would be added as a new title.
+
+There is currently no error reporting from this file upload. Once a file has been uploaded the only way of checking for success to to check the relevant titles to see if they have been created/updated. If checking for new titles via the 'All Titles' search, it may take 10 minutes for the titles to appear in this search.
