@@ -1,4 +1,4 @@
-This option allows data managers to search and view a list of all the Journal titles currently in KB+ including the status (i.e. Current or Deleted).
+This option allows data managers to search and view a list of all the Journal titles currently in KB+ including the status (e.g. whether the title has a status of 'Deleted' or not). Most journals in KB+ do not have a Status set unless they have been marked as 'Deleted' which happens via a [[Title Merge|Admin Actions: Title Merge]].
 
 ![Screenshow of DM title index](https://knowledgebaseplus.files.wordpress.com/2015/09/screen-shot-2015-09-24-at-11-40-31.png)
 
