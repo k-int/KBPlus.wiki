@@ -17,6 +17,6 @@ The options on the Data Managers menu are listed below (click the heading for mo
 * [[Generate Subscription Taken Worksheet|Data Managers menu: Generate Subscription Taken Worksheet]]
 * [[Import Subscription Taken Worksheet|Data Managers menu: Import Subscription Taken Worksheet]]
 * [[Data Manager Change Log|Data Managers menu: Data Manager Change Log]]
-* [[Global Data Download [Packages]|Data Managers menu: Global Data Download [Packages]]]
+* [[Global Data Download (Packages)|Data Managers menu: Global Data Download (Packages)]]
 * [[Reports|Data Managers menu: Reports]]
 * [[Titles|Data Managers menu: Titles]]
