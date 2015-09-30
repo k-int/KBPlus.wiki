@@ -8,12 +8,14 @@ Welcome to the KBPlus wiki!
   * [[KBPlus AWS Install Guide|KBPlus AWS Install Guide]]
   * [[AMI Creation Notes|AMI Creation Notes]]
 * Documentation for Developers
-  * [[KBPlus Useful SQL|KBPlus Useful SQL]]
+  * [[Finance Batch Load Columns and procedures|Finance Batch Load Columns and procedures]]
   * [[Jasper Reports|Jasper Reports]]
-  * [[KBPlus custom taglibs Info for developers|KBPlus custom taglibs Info for developers]]
-  * [[KBPlus CSS Guide For Developers|KBPlus CSS Guide For Developers]]
   * JUSP (Usage statistics) Integration
     * [[JUSP Statistics Integration|JUSP Statistics Integration]]
     * [[JUSP API Documentation|JUSP API Documentation]]
-  * [[Finance Batch Load Columns and procedures|Finance Batch Load Columns and procedures]]
-  * 
+  * [[KBPlus CSS Guide For Developers|KBPlus CSS Guide For Developers]]
+  * [[KBPlus custom taglibs Info for developers|KBPlus custom taglibs Info for developers]]
+  * [[KBPlus Useful SQL|KBPlus Useful SQL]]
+* Deprecated documents
+  * [[Post Dataload Procedure|Post Dataload Procedure]]
+  * [[Transformation Architecture (for exports)|Transformation Architecture]]
