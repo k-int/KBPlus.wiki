@@ -10,7 +10,13 @@ A new setting needs to be added to the app config file (Usually ~/.grails/demo-c
     
     JuspApiUrl='https://www.jusp.mimas.ac.uk/'
 
-To load titles data
+#### Loading Titles Data
+
+##### KB+ v5.0 and above
+From KB+ v5.0 and above new title identifiers can be added using the [[Bulk Load/Update Titles|Admin Actions: Bulk Load/Update Titles]] option. To add JUSP identifiers use a column heading "title.id.jusp" in the upload file to add identifiers in the 'jusp' namespace.
+
+##### KB+ v4.x and below
+In versions before v5.0 there was no mechanism for loading new title identifiers into KB+ exposed via the UI. Instead the following method was supported:
 
 1) Create a new MySQL database called JUSP. Grant access to a k-int user
 
