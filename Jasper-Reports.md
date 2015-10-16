@@ -103,3 +103,43 @@ Following are the steps to use the conditional SQL Statements.
 4. The parameter which contains the conditional SQL switching should have the property "Used as prompt" turned off and the condition should be placed in the default value. The SQL within this statement must be formatted to be a single line (no linebreaks).
 
 5. Then after setting this, move onto set the Report Query Expression. Now see the dynamism of the query could be provided to the whole query or a portion of query so accordingly place the expression .The parameter containing the conditional expression should be used as the expression and it should be denoted as $P!{name of the param containing expression}
+
+
+# Important CSV information
+
+### Aligning columns
+In order to generate correct CSV/table exports, it is important that there is perfect alignment between column names and values. This can be done by checking the x,y coordinates of items, as well as their width and height values. If items are not aligned correctly, output of tables is likely to be wrong. More information here: http://community.jaspersoft.com/wiki/making-html-xls-or-csv-friendly-reports
+
+### Removing footers from CSV and others
+<p>The following Report Export properties are used by the exporters to create default exporter filter instances that filter out content based on element origin information:</p>
+<pre>net.sf.jasperreports.export.{format}.exclude.origin.{suffix}.{arbitrary_name}
+net.sf.jasperreports.export.{format}.exclude.origin.keep.first.{suffix}.{arbitrary_name}
+</pre>
+<table style="width: 500px; margin: 15px;"><tbody><tr><td>Where:</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr><td>&nbsp;</td>
+<td>{format}</td>
+<td>is one of</td>
+<td>pdf, html, xls, rtf, odt, csv, txt</td>
+</tr>
+<tr><td>&nbsp;</td>
+<td>{suffix}</td>
+<td>is one of</td>
+<td>band, group, report</td>
+</tr>
+</tbody>
+</table>
+<p>The usage of these properties is discussed in detail in the custom wiki page at <a href="http://community.jaspersoft.com/wiki/how-can-i-suppress-page-headers-and-footers-when-exporting-xls">how-can-i-suppress-page-headers-and-footers-when-exporting-xls</a></p>
+<p>Starting in JasperReports Server 4.7.1, an addition was made to allow export filter propagated to sub report element. This is in response to a need for the export filter to work with Jive enabled report HTML output through report table elements introduced in 4.7.0 release of our product. User will need to add a wild care property setting to reference to the original filter in order to make the filter work in main and sub elements of a report. For example, to suppress column header band from the XLS export but to keep only its first occurrence, users need to code the following property:</p>
+<pre>net.sf.jasperreports.export.xls.exclude.origin.keep.first.band.3=columnHeader
+</pre>
+<p>A new property needs to be added so that the filter applies to all columnHeader bands in all subreports, regardless of their suffix. They are associated by the arbitrary_name.</p>
+<pre>net.sf.jasperreports.export.xls.exclude.origin.keep.first.report.3=*
+</pre>
+<p>The final setting will look like the following - It is important to keep their arbitrary_name the same (as 3 in this case) or it will not work.</p>
+<pre>net.sf.jasperreports.export.xls.exclude.origin.keep.first.band.3=columnHeader net.sf.jasperreports.export.xls.exclude.origin.keep.first.report.3=*
+</pre>
+
