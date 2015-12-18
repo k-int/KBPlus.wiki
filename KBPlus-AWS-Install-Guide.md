@@ -191,6 +191,7 @@ Finally, download the [kbplus-4.0-beta war](https://github.com/k-int/KBPlus/rele
     dataSource.password='knowplus'
     aggr.es.cluster='elasticsearch'
     publicationService.baseurl='http://knowplus.edina.ac.uk:2012/kbplus/api'
+    // no slash at end of SystemBaseURL
     SystemBaseURL="http://localhost:8080/demo"
     docstore='http://deprecated/deprecated'
     kbplusSystemId='AWSTestIntsance'
