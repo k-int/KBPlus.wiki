@@ -167,7 +167,16 @@ Our install sets up the kbplus tomcat as a user level process. Create a tomcat i
     <!--APR library loader. Documentation at /docs/apr.html -->
     <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
 
-Also uncomment the AJP Module running on port 8009, disable tomcatAuthentication, and enable UTF-8, stanza should be
+Comment out port 8080 connector:
+
+    <!--
+    <Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               URIEncoding="UTF-8"
+               redirectPort="8443" />
+    -->
+
+Also uncomment the AJP Module running on port 8009, disable tomcatAuthentication, enable UTF-8, and allow access from localhost=127.0.0.1 apache only, stanza should be
 
     <!-- Define an AJP 1.3 Connector on port 8009 -->
     <Connector port="8009"
@@ -176,6 +185,7 @@ Also uncomment the AJP Module running on port 8009, disable tomcatAuthentication
                tomcatAuthentication="false"
                packetSize="65536"
                URIEncoding="UTF-8"
+               address="127.0.0.1"
     />
 
 
