@@ -235,10 +235,12 @@ Hat-Tip to colleagues at http://www.abes.fr/ for spotting this omission, and the
 
 KB+ uses elasticsearch to provide faceted full text search over titles, packages and other objects in the system.
 
+KB+ requires elasticsearch 1.x, e.g. [1.7.5](https://www.elastic.co/downloads/past-releases/elasticsearch-1-7-5).
+
 Either use the apt repository to download and install elasticsearch, or download manually.  Also configure boottime startup using `update-rc.d`:
 
-* _Either_ [Repository](https://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html) _or_
-* [Manual download](https://www.elasticsearch.org/download) and [manual installation](https://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-service.html#_debian_ubuntu)
+* _Either_ [Repository](https://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html) (use 1.x repository) _or_
+* [Manual download](https://www.elastic.co/downloads/past-releases/elasticsearch-1-7-5) and [manual installation](https://www.elastic.co/guide/en/elasticsearch/reference/1.7/setup-service.html#_debian_ubuntu)
 
 The cluster name should tally with aggr.es.cluster in the demo-config.groovy file (See Tomcat App Config below). By default, this is set to elasticsearch also, so the defaults should work fine for you.
 
